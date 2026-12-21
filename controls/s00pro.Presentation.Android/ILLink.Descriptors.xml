@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Views that layouts inflate by their Java name (com.s00promail.presentation.*). Release apps trim with TrimMode=full,
+     and a view that only XML names has no managed reference, so the trimmer would remove it with its Java callable
+     wrapper (ClassNotFoundException at inflation). Embedded as ILLink.Descriptors.xml; applies whenever this assembly
+     is kept. Add every new [Register]ed view here. -->
+<linker>
+  <assembly fullname="s00pro.Presentation.Android">
+    <type fullname="s00pro.Presentation.Android.s00proBackdropView" preserve="all" />
+    <type fullname="s00pro.Presentation.Android.s00proBarBackdropView" preserve="all" />
+    <type fullname="s00pro.Presentation.Android.s00proIconView" preserve="all" />
+    <type fullname="s00pro.Presentation.Android.s00proMaxWidthLayout" preserve="all" />
+    <type fullname="s00pro.Presentation.Android.s00proZoneLayout" preserve="all" />
+  </assembly>
+</linker>

@@ -1,4 +1,4 @@
-"""Shared helpers for the Wino icon font tools.
+"""Shared helpers for the s00pro icon font tools.
 
 Every SVG in icons/svg lives in "em space": viewBox 0 0 <upm> <upm>, y pointing down,
 y = 0 on the font's ascent line. A font glyph point (x, y) maps to SVG (x, ascent - y).
@@ -24,7 +24,7 @@ MANIFEST_PATH = ICONS_DIR / "manifest.json"
 SETS_PATH = ICONS_DIR / "sets.json"
 SETS_DIR = ICONS_DIR / "sets"
 SVG_NS = "{http://www.w3.org/2000/svg}"
-ASSETS_DIR = REPO_ROOT / "src" / "Wino.Mail.WinUI" / "Assets"
+ASSETS_DIR = REPO_ROOT / "src" / "s00pro.Mail.WinUI" / "Assets"
 # The platform icon sets (sets.json) live outside the WinUI assets; the Mac, iOS and Android projects bundle them.
 FONTS_DIR = ICONS_DIR / "fonts"
 
@@ -46,11 +46,11 @@ def load_sets() -> dict:
 
 def set_font_specs(set_name: str) -> dict:
     """The three fonts of an icon set, written to FONTS_DIR. The Mac, iOS and Android projects bundle them under the
-    Classic file names (WinoIcons.ttf, WinoIconsColor-Light.ttf, WinoIconsColor-Dark.ttf)."""
+    Classic file names (s00proIcons.ttf, s00proIconsColor-Light.ttf, s00proIconsColor-Dark.ttf)."""
     return {
-        "mono": {"file": f"WinoIcons{set_name}.ttf", "family": f"WinoIcons{set_name}"},
-        "light": {"file": f"WinoIcons{set_name}Color-Light.ttf", "family": f"WinoIcons{set_name}ColorLight", "palette": "light"},
-        "dark": {"file": f"WinoIcons{set_name}Color-Dark.ttf", "family": f"WinoIcons{set_name}ColorDark", "palette": "dark"},
+        "mono": {"file": f"s00proIcons{set_name}.ttf", "family": f"s00proIcons{set_name}"},
+        "light": {"file": f"s00proIcons{set_name}Color-Light.ttf", "family": f"s00proIcons{set_name}ColorLight", "palette": "light"},
+        "dark": {"file": f"s00proIcons{set_name}Color-Dark.ttf", "family": f"s00proIcons{set_name}ColorDark", "palette": "dark"},
     }
 
 

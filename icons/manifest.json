@@ -1,5 +1,5 @@
 {
-  "$comment": "Source of truth for WinoIcons. Edit with icons/tools, then run build_fonts.py. See icons/README.md.",
+  "$comment": "Source of truth for s00proIcons. Edit with icons/tools, then run build_fonts.py. See icons/README.md.",
   "unitsPerEm": 1024,
   "ascent": 960,
   "descent": 64,
@@ -13,17 +13,17 @@
       "file": "WinoIcons.ttf",
       "family": "WinoIcons",
       "copies": [
-        "controls/Wino.Mail.Controls.WinUI/Assets"
+        "controls/s00pro.Mail.Controls.WinUI/Assets"
       ]
     },
     "light": {
-      "file": "WinoIconsColor-Light.ttf",
-      "family": "WinoIconsColorLight",
+      "file": "s00proIconsColor-Light.ttf",
+      "family": "s00proIconsColorLight",
       "palette": "light"
     },
     "dark": {
-      "file": "WinoIconsColor-Dark.ttf",
-      "family": "WinoIconsColorDark",
+      "file": "s00proIconsColor-Dark.ttf",
+      "family": "s00proIconsColorDark",
       "palette": "dark"
     }
   },
@@ -1695,10 +1695,10 @@
       "source": "brand logo (previous inline XAML path)"
     },
     {
-      "name": "WinoIntelligence",
+      "name": "s00proIntelligence",
       "codepoint": "E076",
-      "svg": "WinoIntelligence.svg",
-      "source": "Wino Intelligence brand sparkle (WinoIntelligenceBrandSparklePathData)"
+      "svg": "s00proIntelligence.svg",
+      "source": "s00pro Intelligence brand sparkle (s00proIntelligenceBrandSparklePathData)"
     },
     {
       "name": "Companion",
@@ -1914,19 +1914,19 @@
       "name": "BenefitDeviceTransfer",
       "codepoint": "E098",
       "svg": "BenefitDeviceTransfer.svg",
-      "source": "Wino account benefit tile (DeviceTransfer)"
+      "source": "s00pro account benefit tile (DeviceTransfer)"
     },
     {
       "name": "BenefitEntitlements",
       "codepoint": "E099",
       "svg": "BenefitEntitlements.svg",
-      "source": "Wino account benefit tile (Entitlements)"
+      "source": "s00pro account benefit tile (Entitlements)"
     },
     {
       "name": "BenefitUnlimitedAccounts",
       "codepoint": "E09A",
       "svg": "BenefitUnlimitedAccounts.svg",
-      "source": "Wino account benefit tile (UnlimitedAccounts)"
+      "source": "s00pro account benefit tile (UnlimitedAccounts)"
     },
     {
       "name": "Payment",

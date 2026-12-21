@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "s00pro.Mail.Controls.Playground (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "s00pro.Mail.Controls.Playground (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

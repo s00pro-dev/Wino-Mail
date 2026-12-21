@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Calendar, medium and expanded widths (canvas board CalendarTablet; Windows CalendarPage): the 64 dp top app bar
+     (menu, the visible range, New event) over the wallpaper, then one s00pro zone with the period header (previous, next, Today and the Day · Week · Work week · Month segments) and the Windows calendar surface. The event details
+     open in the shell's details pane beside it; the calendars and the date picker are in the shell pane. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+  <com.google.android.material.appbar.MaterialToolbar
+      android:id="@+id/calendar_toolbar"
+      style="@style/Widget.s00proKit.TopAppBar" />
+
+  <com.s00promail.presentation.s00proZoneLayout
+      style="@style/Widget.s00pro.Mail.Zone"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+      <LinearLayout style="@style/Widget.s00pro.Calendar.PeriodHeader">
+
+        <com.s00promail.presentation.s00proIconView
+            android:id="@+id/calendar_previous"
+            style="@style/Widget.s00proKit.GlyphButton" />
+
+        <com.s00promail.presentation.s00proIconView
+            android:id="@+id/calendar_next"
+            style="@style/Widget.s00proKit.GlyphButton" />
+
+        <!-- The visible range (the search bar took the app bar title's place). -->
+        <TextView
+            android:id="@+id/calendar_range"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/s00pro_space_s"
+            android:layout_marginEnd="@dimen/s00pro_space_s"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.s00proKit.TopAppBarTitle" />
+
+        <!-- Today and the view chips sit at the end; when the details pane leaves too little room they scroll. -->
+        <HorizontalScrollView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:requiresFadingEdge="horizontal"
+            android:scrollbars="none">
+
+          <LinearLayout
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:gravity="end|center_vertical"
+              android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/calendar_today"
+                style="@style/Widget.s00pro.Calendar.HeaderButton"
+                android:layout_width="wrap_content" />
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/calendar_types"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/s00pro_space_s"
+                app:selectionRequired="true"
+                app:singleSelection="true" />
+          </LinearLayout>
+        </HorizontalScrollView>
+      </LinearLayout>
+
+      <View style="@style/Widget.s00pro.Calendar.Divider" />
+
+      <FrameLayout
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_weight="1">
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/calendar_refresh"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+          <com.s00promail.controls.s00proCalendarSurfaceView
+              android:id="@+id/calendar_surface"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent" />
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+        <TextView
+            android:id="@+id/calendar_blocked"
+            style="@style/Widget.s00pro.Mail.EmptyTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:padding="@dimen/s00pro_space_2xl"
+            android:visibility="gone" />
+      </FrameLayout>
+    </LinearLayout>
+  </com.s00promail.presentation.s00proZoneLayout>
+</LinearLayout>

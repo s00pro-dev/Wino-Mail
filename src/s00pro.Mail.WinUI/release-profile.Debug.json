@@ -1,0 +1,19 @@
+﻿{
+    "Distribution":  "Debug",
+    "PackageName":  "s00proMail.Debug",
+    "Publisher":  "CN=Burak Kaan Köse, O=Burak Kaan Köse, L=Wroclaw, S=Dolnośląskie, C=PL",
+    "DisplayNames":  {
+                         "Mail":  "s00pro Mail",
+                         "Calendar":  "s00pro Calendar",
+                         "People":  "s00pro People",
+                         "Tasks":  "s00pro To Do"
+                     },
+    "NotificationActivatorIds":  {
+                                     "Mail":  "f69ad3da-c3e0-4489-b17c-fb4df470aad9",
+                                     "Calendar":  "e88ab811-8261-4623-b752-00d9b7144b3c",
+                                     "People":  "68f4581c-43ef-4252-a505-dfabfb32ea55",
+                                     "Tasks":  "c2d48f2a-8ac6-4fd4-91f1-51afa6159428"
+                                 },
+    "StartupTaskActivatorId":  "b02ead61-7b79-4f2f-b83a-59c5e1dd5edf",
+    "WidgetProviderId":  "78c429a6-01d1-4c72-9b96-9e23c47b9b26"
+}

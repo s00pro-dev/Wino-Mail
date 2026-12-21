@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tokens of the s00pro Account and s00pro Intelligence Settings pages (light colours; values-night has the dark pair).
+     Illustration geometry stays in code; its palette lives here. -->
+<resources>
+  <!-- Brand (s00proIllustrationBrandSolidBrush, s00proIntelligenceBrandIconBrush stops, brand surface wash). -->
+  <color name="s00pro_s00proaccount_brand_solid">#FF3B84E8</color>
+  <color name="s00pro_s00proaccount_brand_gradient_1">#FF075FCC</color>
+  <color name="s00pro_s00proaccount_brand_gradient_2">#FF58BFFF</color>
+  <color name="s00pro_s00proaccount_brand_gradient_3">#FF7C5CFC</color>
+  <color name="s00pro_s00proaccount_brand_gradient_4">#FF1685EA</color>
+  <color name="s00pro_s00proaccount_brand_wash">#123B84E8</color>
+  <!-- Opaque paint colour under a gradient shader (the shader supplies the colour; this keeps it fully opaque). -->
+  <color name="s00pro_s00proaccount_gradient_base">#FF000000</color>
+
+  <!-- Pills, chips and badges. -->
+  <color name="s00pro_s00proaccount_success_pill_fill">#FFDFF6DD</color>
+  <color name="s00pro_s00proaccount_chip_fill">#FFFFFFFF</color>
+  <color name="s00pro_s00proaccount_hero_pill_fill">#FFFFFFFF</color>
+  <color name="s00pro_s00proaccount_hero_pill_stroke">#14000000</color>
+  <color name="s00pro_s00proaccount_state_success">#FF2F9E63</color>
+  <color name="s00pro_s00proaccount_meter_track">#1A000000</color>
+  <color name="s00pro_s00proaccount_photo_veil">#8CFFFFFF</color>
+  <color name="s00pro_s00proaccount_photo_badge_fill">#FFFFFFFF</color>
+  <color name="s00pro_s00proaccount_unlimited_mark">#FFD97706</color>
+
+  <!-- Coverage bands. -->
+  <color name="s00pro_s00proaccount_coverage_indexed">#FF0F7B0F</color>
+  <color name="s00pro_s00proaccount_coverage_outside">#38000000</color>
+
+  <!-- Offer illustrations (the check on the accent disc). -->
+  <color name="s00pro_s00proaccount_benefit_check">#FFFFFFFF</color>
+
+  <!-- Intelligence promotion illustration ("long thread, short summary"). -->
+  <color name="s00pro_s00proaccount_promo_surface">#FFFFFFFF</color>
+  <color name="s00pro_s00proaccount_promo_line">#FFD6D6E0</color>
+  <color name="s00pro_s00proaccount_promo_line_soft">#FFE9E9F1</color>
+  <color name="s00pro_s00proaccount_promo_warm">#FFF2B33D</color>
+  <color name="s00pro_s00proaccount_promo_shadow">#12141428</color>
+
+  <!-- Component sizes. -->
+  <dimen name="s00pro_s00proaccount_stroke">1dp</dimen>
+  <dimen name="s00pro_s00proaccount_stroke_selected">2dp</dimen>
+  <dimen name="s00pro_s00proaccount_tile_radius">10dp</dimen>
+  <dimen name="s00pro_s00proaccount_promo_art_small">64dp</dimen>
+  <dimen name="s00pro_s00proaccount_promo_art">72dp</dimen>
+  <dimen name="s00pro_s00proaccount_loading_spinner">36dp</dimen>
+  <dimen name="s00pro_s00proaccount_loading_margin">48dp</dimen>
+  <dimen name="s00pro_s00proaccount_chip_height">26dp</dimen>
+  <dimen name="s00pro_s00proaccount_benefit_icon_box">36dp</dimen>
+  <dimen name="s00pro_s00proaccount_benefit_art_width">300dp</dimen>
+  <dimen name="s00pro_s00proaccount_benefit_art_min_panel">620dp</dimen>
+  <dimen name="s00pro_s00proaccount_folder_bar_width">3dp</dimen>
+  <dimen name="s00pro_s00proaccount_folder_bar_height">16dp</dimen>
+  <dimen name="s00pro_s00proaccount_folder_count_min">38dp</dimen>
+  <dimen name="s00pro_s00proaccount_preset_min_width">88dp</dimen>
+  <dimen name="s00pro_s00proaccount_band_dot">8dp</dimen>
+  <dimen name="s00pro_s00proaccount_policy_height">360dp</dimen>
+  <dimen name="s00pro_s00proaccount_photo">72dp</dimen>
+  <dimen name="s00pro_s00proaccount_photo_badge">28dp</dimen>
+  <dimen name="s00pro_s00proaccount_logo">56dp</dimen>
+  <dimen name="s00pro_s00proaccount_hero_tile">44dp</dimen>
+  <dimen name="s00pro_s00proaccount_hero_pill_min_height">24dp</dimen>
+  <dimen name="s00pro_s00proaccount_mailbox_icon">28dp</dimen>
+</resources>

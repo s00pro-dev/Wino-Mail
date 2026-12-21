@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "s00pro.Mail.WinUI (Package)": {
+      "commandName": "MsixPackage",
+      "doNotLaunchApp": false,
+      "nativeDebugging": false
+    }
+  }
+}

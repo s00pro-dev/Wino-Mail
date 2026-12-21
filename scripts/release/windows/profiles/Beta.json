@@ -1,12 +1,12 @@
 {
   "Distribution": "Beta",
-  "PackageName": "WinoMail.Beta",
+  "PackageName": "s00proMail.Beta",
   "Publisher": "CN=Burak Kaan Köse, O=Burak Kaan Köse, L=Wroclaw, S=Dolnośląskie, C=PL",
   "DisplayNames": {
-    "Mail": "Wino Mail Beta",
-    "Calendar": "Wino Calendar Beta",
-    "People": "Wino People Beta",
-    "Tasks": "Wino To Do Beta"
+    "Mail": "s00pro Mail Beta",
+    "Calendar": "s00pro Calendar Beta",
+    "People": "s00pro People Beta",
+    "Tasks": "s00pro To Do Beta"
   },
   "NotificationActivatorIds": {
     "Mail": "831a4df3-e11b-55ae-953c-5296e497a280",

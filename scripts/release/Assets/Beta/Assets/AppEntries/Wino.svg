@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
-  <title>Wino</title>
+  <title>s00pro</title>
   <defs>
     <!-- Shared app tile background: 45deg gradient, top-left -> bottom-right.
          Declared in the squircle's own 37..219 space (see the group transform below). -->
-    <linearGradient id="winoTile" gradientUnits="userSpaceOnUse" x1="37" y1="37" x2="219" y2="219">
+    <linearGradient id="s00proTile" gradientUnits="userSpaceOnUse" x1="37" y1="37" x2="219" y2="219">
       <stop offset="0" stop-color="#5F4AE4"/>
       <stop offset="1" stop-color="#491FD1"/>
     </linearGradient>
@@ -76,17 +76,17 @@
       shapes) so they degrade cleanly: Direct2D - which rasterises SVG for WinUI -
       ignores filters, leaving the artwork intact but flat.
     -->
-    <filter id="winoShadow" x="-30%" y="-30%" width="160%" height="180%">
+    <filter id="s00proShadow" x="-30%" y="-30%" width="160%" height="180%">
       <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#200D5A" flood-opacity="0.34"/>
     </filter>
-    <filter id="winoShadowSmall" x="-40%" y="-40%" width="180%" height="200%">
+    <filter id="s00proShadowSmall" x="-40%" y="-40%" width="180%" height="200%">
       <feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#200D5A" flood-opacity="0.38"/>
     </filter>
   </defs>
 
   <!-- Squircle tile (continuous-curvature corners), authored at 182 and scaled to 200 -->
   <g transform="scale(1.098901) translate(-37 -37)">
-    <path fill="url(#winoTile)"
+    <path fill="url(#s00proTile)"
           d="M80.91 37 H175.09
              C185.31 37 197.53 39.11 207.21 48.79
              C216.89 58.47 219 70.69 219 80.91
@@ -103,14 +103,14 @@
 
   <!-- ===== Top-left: Mail ===== -->
   <g transform="translate(63 63) scale(0.492) translate(-128 -127.7)">
-    <g filter="url(#winoShadow)">
+    <g filter="url(#s00proShadow)">
       <g clip-path="url(#mailBodyClip)">
         <rect x="65" y="75.2" width="126" height="105.05" fill="url(#mailFaceFront)"/>
         <!-- left fold face -->
         <path d="M198.4 60 L57.2 170 L57.2 60 Z" fill="url(#mailFaceLeft)"/>
         <!-- right fold face -->
         <path d="M57.6 60 L198.8 170 L198.8 60 Z" fill="url(#mailFaceRight)"/>
-        <g filter="url(#winoShadowSmall)">
+        <g filter="url(#s00proShadowSmall)">
           <path fill="url(#mailFlap)"
                 d="M65 93.3 V90.2
                    A15 15 0 0 1 80 75.2
@@ -126,12 +126,12 @@
 
   <!-- ===== Top-right: Calendar ===== -->
   <g transform="translate(137 63) scale(0.39) translate(-100 -96)">
-    <g filter="url(#winoShadowSmall)">
+    <g filter="url(#s00proShadowSmall)">
       <rect x="62" y="28" width="7" height="20" rx="3.5" fill="url(#calRing)"/>
       <rect x="96.5" y="28" width="7" height="20" rx="3.5" fill="url(#calRing)"/>
       <rect x="131" y="28" width="7" height="20" rx="3.5" fill="url(#calRing)"/>
     </g>
-    <g filter="url(#winoShadow)">
+    <g filter="url(#s00proShadow)">
       <rect x="36" y="40" width="128" height="124" rx="14" fill="url(#calPaper)"/>
       <g clip-path="url(#calCard)">
         <rect x="36" y="40" width="128" height="27" fill="url(#calHdr)"/>
@@ -150,7 +150,7 @@
 
   <!-- ===== Bottom-left: People ===== -->
   <g transform="translate(63 137) scale(0.437) translate(-100 -110.5)">
-    <g filter="url(#winoShadow)">
+    <g filter="url(#s00proShadow)">
       <g fill="url(#pplAcc)"><circle cx="56" cy="86" r="15"/><path d="M56 103 c-16.7 0 -27.0 18.6 -27.0 30.0 a5 5 0 0 0 5 5 h44.0 a5 5 0 0 0 5 -5 c0 -11.4 -10.3 -30.0 -27.0 -30.0 Z"/></g>
       <g fill="url(#pplAcc)"><circle cx="144" cy="86" r="15"/><path d="M144 103 c-16.7 0 -27.0 18.6 -27.0 30.0 a5 5 0 0 0 5 5 h44.0 a5 5 0 0 0 5 -5 c0 -11.4 -10.3 -30.0 -27.0 -30.0 Z"/></g>
     </g>
@@ -159,7 +159,7 @@
       <circle cx="100" cy="80" r="24"/>
       <path d="M100 111c-25 0-45 16-48 37a7 7 0 0 0 7 8h82a7 7 0 0 0 7-8c-3-21-23-37-48-37Z"/>
     </g>
-    <g fill="url(#pplPaper)" filter="url(#winoShadow)">
+    <g fill="url(#pplPaper)" filter="url(#s00proShadow)">
       <circle cx="100" cy="80" r="24"/>
       <path d="M100 111c-25 0-45 16-48 37a7 7 0 0 0 7 8h82a7 7 0 0 0 7-8c-3-21-23-37-48-37Z"/>
     </g>
@@ -167,7 +167,7 @@
 
   <!-- ===== Bottom-right: To Do ===== -->
   <g transform="translate(137 137) scale(0.42) translate(-128 -128)">
-    <g filter="url(#winoShadow)">
+    <g filter="url(#s00proShadow)">
       <rect x="72" y="72" width="112" height="112" rx="28" ry="28" fill="url(#todoCard)"/>
     </g>
     <path d="M97.5 128.5 L119 150 L157.1 106.5"

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Calendar, compact width (date picker option B, 15 Oct 2026; the iPhone CalendarPage): the docked search bar (menu,
+     Search calendar, Today, overflow) and under it the visible range that opens the date picker sheet, over the wallpaper; in Day view a
+     small zone with the week strip; then the content zone with the Windows calendar surface (Day, Week, Month) or the
+     agenda list, pull to refresh, the readiness message and the tonal New event FAB. Week and Month have no header
+     above the grid. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+  <com.google.android.material.appbar.MaterialToolbar
+      android:id="@+id/calendar_toolbar"
+      style="@style/Widget.s00proKit.TopAppBar" />
+
+  <!-- The visible range under the search bar: it opens the date picker sheet. -->
+  <TextView
+      android:id="@+id/calendar_title"
+      style="@style/Widget.s00pro.Calendar.TitleButton"
+      android:layout_marginStart="@dimen/s00pro_space_m"
+      android:layout_marginBottom="@dimen/s00pro_space_xs" />
+
+  <com.s00promail.presentation.s00proZoneLayout
+      android:id="@+id/calendar_strip_zone"
+      style="@style/Widget.s00pro.Calendar.StripZone"
+      android:visibility="gone">
+
+    <com.s00promail.controls.s00proCalendarWeekStripView
+        android:id="@+id/calendar_week_strip"
+        style="@style/Widget.s00pro.Calendar.WeekStrip" />
+  </com.s00promail.presentation.s00proZoneLayout>
+
+  <com.s00promail.presentation.s00proZoneLayout
+      style="@style/Widget.s00pro.Mail.Zone"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+      <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+          android:id="@+id/calendar_refresh"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+          <com.s00promail.controls.s00proCalendarSurfaceView
+              android:id="@+id/calendar_surface"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent" />
+
+          <androidx.recyclerview.widget.RecyclerView
+              android:id="@+id/calendar_agenda"
+              style="@style/Widget.s00pro.Calendar.Agenda"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:visibility="gone" />
+        </FrameLayout>
+      </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+      <TextView
+          android:id="@+id/calendar_blocked"
+          style="@style/Widget.s00pro.Mail.EmptyTitle"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_gravity="center"
+          android:padding="@dimen/s00pro_space_2xl"
+          android:visibility="gone" />
+
+      <androidx.coordinatorlayout.widget.CoordinatorLayout
+          android:id="@+id/calendar_snackbar_host"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent">
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/calendar_fab"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="@dimen/s00pro_m3_fab_margin" />
+      </androidx.coordinatorlayout.widget.CoordinatorLayout>
+    </FrameLayout>
+  </com.s00promail.presentation.s00proZoneLayout>
+</LinearLayout>

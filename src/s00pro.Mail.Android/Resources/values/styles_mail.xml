@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mail list, reader, search and Move styles (canvas Material pass): the mail layouts reference only these, the
+     Widget.s00proKit Material 3 styles and the Presentation.Android tokens. -->
+<resources>
+  <style name="Widget.s00pro.Mail" parent="" />
+
+  <style name="Widget.s00pro.Mail.Zone">
+    <item name="android:layout_marginStart">@dimen/s00pro_zone_gutter</item>
+    <item name="android:layout_marginEnd">@dimen/s00pro_zone_gutter</item>
+    <item name="android:layout_marginBottom">@dimen/s00pro_zone_gutter</item>
+  </style>
+
+  <!-- The 48 dp chip row: segmented button, filter chip, select. -->
+  <style name="Widget.s00pro.Mail.ChipRow">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">@dimen/s00pro_m3_chip_row_height</item>
+    <item name="android:gravity">center_vertical</item>
+    <item name="android:orientation">horizontal</item>
+    <item name="android:paddingStart">@dimen/s00pro_m3_chip_row_padding_start</item>
+    <item name="android:paddingEnd">@dimen/s00pro_m3_chip_row_padding_end</item>
+  </style>
+
+  <!-- Compact Focused / Other segment: the fill marks the selected one, so it carries no check. -->
+  <style name="Widget.s00pro.Mail.PivotSegment" parent="Widget.s00proKit.Segment">
+    <!-- Grows past the minimum at large font scales instead of clipping its label. -->
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:minHeight">@dimen/s00pro_mail_pivot_height</item>
+    <item name="android:minWidth">0dp</item>
+    <item name="android:paddingStart">@dimen/s00pro_mail_pivot_padding</item>
+    <item name="android:paddingEnd">@dimen/s00pro_mail_pivot_padding</item>
+    <item name="android:textSize">@dimen/s00pro_mail_pivot_text</item>
+    <item name="cornerRadius">@dimen/s00pro_mail_pivot_radius</item>
+  </style>
+
+  <!-- A glyph button sized for the 40 dp mail list header (filter, Empty folder). -->
+  <style name="Widget.s00pro.Mail.HeaderButton" parent="Widget.s00proKit.GlyphButton">
+    <item name="android:layout_width">@dimen/s00pro_mail_header_button</item>
+    <item name="android:layout_height">@dimen/s00pro_mail_header_button</item>
+  </style>
+
+  <style name="Widget.s00pro.Mail.ChipRowStatus">
+    <item name="android:ellipsize">end</item>
+    <item name="android:maxLines">1</item>
+    <item name="android:textAppearance">@style/TextAppearance.s00proKit.Subheader</item>
+  </style>
+
+  <style name="Widget.s00pro.Mail.FilterChip" parent="Widget.s00proKit.DropdownChip">
+    <item name="android:layout_marginStart">@dimen/s00pro_m3_chip_row_gap</item>
+  </style>
+
+  <style name="Widget.s00pro.Mail.InfoBar">
+    <item name="android:layout_marginStart">@dimen/s00pro_space_s</item>
+    <item name="android:layout_marginEnd">@dimen/s00pro_space_s</item>
+    <item name="android:layout_marginBottom">@dimen/s00pro_space_xs</item>
+  </style>
+
+  <style name="Widget.s00pro.Mail.OtherInboxLink">
+    <item name="android:background">?attr/selectableItemBackground</item>
+    <item name="android:minHeight">@dimen/s00pro_m3_subheader_height</item>
+    <item name="android:gravity">center_vertical</item>
+    <item name="android:paddingStart">@dimen/s00pro_m3_subheader_padding</item>
+    <item name="android:paddingEnd">@dimen/s00pro_m3_subheader_padding</item>
+    <item name="android:textAppearance">@style/TextAppearance.s00proKit.Body</item>
+    <item name="android:textColor">@color/s00pro_accent_text</item>
+  </style>
+
+  <style name="Widget.s00pro.Mail.List">
+    <item name="android:clipToPadding">false</item>
+    <item name="android:paddingBottom">@dimen/s00pro_m3_list_fab_clearance</item>
+    <item name="android:scrollbars">vertical</item>
+  </style>
+
+  <style name="Widget.s00pro.Mail.Empty">
+    <item name="android:gravity">center_horizontal</item>
+    <item name="android:orientation">vertical</item>
+    <item name="android:padding">@dimen/s00pro_space_2xl</item>
+  </style>
+
+  <style name="Widget.s00pro.Mail.EmptyTitle">
+    <item name="android:layout_marginTop">@dimen/s00pro_space_sm</item>
+    <item name="android:gravity">center</item>
+    <item name="android:textAppearance">@style/TextAppearance.s00proKit.BodySecondary</item>
+  </style>
+
+  <style name="Widget.s00pro.Mail.OnlineSearch" parent="Widget.s00pro.Button.Outlined">
+    <item name="android:layout_margin">@dimen/s00pro_space_s</item>
+  </style>
+
+  <!-- Search: the 72 dp header with the 56 dp search bar, then the 48 dp chip row. -->
+  <style name="Widget.s00pro.Mail.SearchHeader">
+    <item name="android:paddingStart">@dimen/s00pro_m3_search_header_padding_horizontal</item>
+    <item name="android:paddingTop">@dimen/s00pro_m3_search_header_padding_vertical</item>
+    <item name="android:paddingEnd">@dimen/s00pro_m3_search_header_padding_horizontal</item>
+    <item name="android:paddingBottom">@dimen/s00pro_m3_search_header_padding_vertical</item>
+  </style>
+
+  <style name="Widget.s00pro.Mail.SearchBar">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">@dimen/s00pro_m3_search_bar_height</item>
+    <item name="android:background">@drawable/mail_search_field_background</item>
+    <item name="android:gravity">center_vertical</item>
+    <item name="android:orientation">horizontal</item>
+    <item name="android:paddingStart">@dimen/s00pro_m3_search_bar_padding</item>
+    <item name="android:paddingEnd">@dimen/s00pro_m3_search_bar_padding</item>
+  </style>
+
+  <style name="Widget.s00pro.Mail.SearchBarIcon">
+    <item name="android:layout_width">@dimen/s00pro_m3_icon_button</item>
+    <item name="android:layout_height">@dimen/s00pro_m3_icon_button</item>
+    <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+    <item name="android:scaleType">center</item>
+    <item name="android:tint">@color/s00pro_text_secondary</item>
+  </style>
+
+  <style name="Widget.s00pro.Mail.SearchField">
+    <item name="android:layout_marginStart">@dimen/s00pro_m3_search_bar_gap</item>
+    <item name="android:layout_marginEnd">@dimen/s00pro_m3_search_bar_gap</item>
+    <item name="android:background">@android:color/transparent</item>
+    <item name="android:imeOptions">actionSearch</item>
+    <item name="android:inputType">text</item>
+    <item name="android:maxLines">1</item>
+    <item name="android:textAppearance">@style/TextAppearance.s00proKit.SearchBar</item>
+    <item name="android:textColorHint">@color/s00pro_text_secondary</item>
+  </style>
+
+  <style name="Widget.s00pro.Mail.SearchChips">
+    <item name="android:paddingStart">@dimen/s00pro_m3_search_header_padding_horizontal</item>
+    <item name="android:paddingEnd">@dimen/s00pro_m3_search_header_padding_horizontal</item>
+    <item name="chipSpacingHorizontal">@dimen/s00pro_m3_chip_spacing</item>
+  </style>
+
+  <!-- Reader: the subject headline, the sender block and the body card. -->
+  <style name="Widget.s00pro.Mail.ReaderContent">
+    <item name="android:paddingStart">@dimen/s00pro_space_l</item>
+    <item name="android:paddingTop">@dimen/s00pro_space_2xs</item>
+    <item name="android:paddingEnd">@dimen/s00pro_space_l</item>
+    <item name="android:paddingBottom">@dimen/s00pro_space_l</item>
+  </style>
+
+  <!-- An attachment tile (attachment_tile.xml) in the reader, the composer and the calendar pages. -->
+  <style name="Widget.s00pro.AttachmentTile">
+    <item name="android:layout_marginEnd">@dimen/s00pro_attachment_tile_margin</item>
+    <item name="android:minHeight">@dimen/s00pro_attachment_tile_min_height</item>
+    <item name="android:paddingStart">@dimen/s00pro_attachment_tile_padding_start</item>
+    <item name="android:paddingTop">@dimen/s00pro_attachment_tile_padding_vertical</item>
+    <item name="android:paddingEnd">@dimen/s00pro_attachment_tile_padding_end</item>
+    <item name="android:paddingBottom">@dimen/s00pro_attachment_tile_padding_vertical</item>
+  </style>
+
+  <style name="Widget.s00pro.AttachmentBadge">
+    <item name="android:minWidth">@dimen/s00pro_attachment_badge_size</item>
+    <item name="android:minHeight">@dimen/s00pro_attachment_badge_size</item>
+    <item name="android:paddingStart">@dimen/s00pro_attachment_badge_padding</item>
+    <item name="android:paddingEnd">@dimen/s00pro_attachment_badge_padding</item>
+    <item name="android:gravity">center</item>
+    <item name="android:maxLines">1</item>
+    <item name="android:textAppearance">@style/TextAppearance.s00pro.AttachmentBadge</item>
+  </style>
+
+  <style name="TextAppearance.s00pro.AttachmentBadge" parent="TextAppearance.Material3.LabelSmall">
+    <item name="android:textSize">10sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:letterSpacing">0</item>
+    <item name="android:textColor">@android:color/white</item>
+  </style>
+
+  <style name="TextAppearance.s00pro.AttachmentName" parent="TextAppearance.s00pro.RowTitle">
+    <item name="android:textSize">13sp</item>
+    <item name="android:textStyle">bold</item>
+  </style>
+
+  <style name="Widget.s00pro.Mail.ReaderCommandBar">
+    <item name="android:layout_height">@dimen/s00pro_m3_icon_button</item>
+  </style>
+
+  <style name="Widget.s00pro.Mail.BottomAppBar" parent="Widget.Material3.BottomAppBar">
+    <item name="backgroundTint">@color/s00pro_zone</item>
+    <item name="fabAlignmentMode">end</item>
+    <item name="fabAnchorMode">embed</item>
+    <item name="elevation">0dp</item>
+  </style>
+
+  <!-- Move sheet. -->
+  <style name="Widget.s00pro.Mail.SheetTitle">
+    <item name="android:paddingStart">@dimen/s00pro_m3_sheet_title_padding_horizontal</item>
+    <item name="android:paddingEnd">@dimen/s00pro_m3_sheet_title_padding_horizontal</item>
+    <item name="android:textAppearance">@style/TextAppearance.s00proKit.TopAppBarTitle</item>
+  </style>
+
+  <style name="Widget.s00pro.Mail.SheetSubtitle">
+    <item name="android:paddingStart">@dimen/s00pro_m3_sheet_title_padding_horizontal</item>
+    <item name="android:paddingEnd">@dimen/s00pro_m3_sheet_title_padding_horizontal</item>
+    <item name="android:paddingBottom">@dimen/s00pro_m3_sheet_title_padding_bottom</item>
+    <item name="android:ellipsize">end</item>
+    <item name="android:maxLines">1</item>
+    <item name="android:textAppearance">@style/TextAppearance.s00proKit.BodySecondary</item>
+  </style>
+
+  <style name="Widget.s00pro.Mail.SheetSearch">
+    <item name="android:layout_height">@dimen/s00pro_m3_sheet_search_height</item>
+    <item name="android:layout_marginStart">@dimen/s00pro_m3_sheet_search_margin_horizontal</item>
+    <item name="android:layout_marginEnd">@dimen/s00pro_m3_sheet_search_margin_horizontal</item>
+    <item name="android:layout_marginBottom">@dimen/s00pro_m3_sheet_search_margin_bottom</item>
+    <item name="android:background">@drawable/mail_sheet_search_background</item>
+    <item name="android:gravity">center_vertical</item>
+    <item name="android:orientation">horizontal</item>
+    <item name="android:paddingStart">@dimen/s00pro_m3_sheet_search_padding</item>
+    <item name="android:paddingEnd">@dimen/s00pro_m3_sheet_search_padding</item>
+  </style>
+
+  <style name="Widget.s00pro.Mail.SheetSubheader">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">@dimen/s00pro_m3_subheader_height</item>
+    <item name="android:gravity">center_vertical</item>
+    <item name="android:paddingStart">@dimen/s00pro_m3_sheet_subheader_padding</item>
+    <item name="android:paddingEnd">@dimen/s00pro_m3_sheet_subheader_padding</item>
+    <item name="android:ellipsize">end</item>
+    <item name="android:maxLines">1</item>
+    <item name="android:textAppearance">@style/TextAppearance.s00proKit.Subheader</item>
+  </style>
+</resources>

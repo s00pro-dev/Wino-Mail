@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The composer (canvas Material pass board Compose; Windows ComposePage, the iOS and Mac composers). A 64 dp Material 3
+     full-screen dialog bar over the wallpaper with Close, the title (and the saving status while a save runs), Attach,
+     Send and the overflow; then one s00pro zone with the
+     draft-upload failure bar, From, To / Cc / Bcc, Subject, the attachment strip, the HTML body (the shared editor
+     document in a WebView) and the horizontally scrolling format bar, which sits right above the keyboard because the
+     root is padded by the IME inset. Full screen on compact widths; in the reader pane on medium and expanded widths.
+     Every visual value comes from styles_compose.xml, dimens_compose.xml and the s00pro tokens. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/compose_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+  <LinearLayout
+      android:id="@+id/compose_bar"
+      style="@style/Widget.s00pro.Compose.Bar">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/compose_close"
+        style="@style/Widget.s00pro.Compose.IconButton" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/s00pro_compose_title_padding_start">
+
+      <TextView
+          android:id="@+id/compose_title"
+          android:accessibilityHeading="true"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:ellipsize="end"
+          android:maxLines="1"
+          android:textAppearance="@style/TextAppearance.s00proKit.TopAppBarTitle" />
+
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:gravity="center_vertical"
+          android:orientation="horizontal">
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/compose_saving"
+            style="@style/Widget.s00pro.Compose.SavingIndicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:indeterminate="true"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/compose_status"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityLiveRegion="polite"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.s00pro.Caption" />
+      </LinearLayout>
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/compose_attach"
+        style="@style/Widget.s00pro.Compose.IconButton" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/compose_send"
+        style="@style/Widget.s00pro.Compose.SendButton" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/compose_more"
+        style="@style/Widget.s00pro.Compose.IconButton" />
+  </LinearLayout>
+
+  <com.s00promail.presentation.s00proZoneLayout
+      android:id="@+id/compose_zone"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1"
+      android:layout_marginStart="@dimen/s00pro_zone_gutter"
+      android:layout_marginEnd="@dimen/s00pro_zone_gutter"
+      android:layout_marginBottom="@dimen/s00pro_zone_gutter">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+      <!-- The header scrolls on its own when the keyboard leaves little room (landscape phones). -->
+      <com.s00promail.android.ComposeHeaderScrollView
+          android:id="@+id/compose_header_scroll"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+          <com.s00promail.controls.s00proInfoBar
+              android:id="@+id/compose_sync_failed"
+              style="@style/Widget.s00pro.Compose.InfoBar"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:visibility="gone" />
+
+          <LinearLayout
+              android:id="@+id/compose_from_row"
+              style="@style/Widget.s00pro.Compose.FieldRow.WithButton">
+
+            <TextView
+                android:id="@+id/compose_from_caption"
+                style="@style/Widget.s00pro.Compose.FieldCaption" />
+
+            <com.s00promail.controls.s00proContactPicture
+                android:id="@+id/compose_from_avatar"
+                style="@style/Widget.s00pro.Compose.FromAvatar" />
+
+            <TextView
+                android:id="@+id/compose_from"
+                style="@style/Widget.s00pro.Compose.FromButton"
+                android:layout_width="0dp"
+                android:layout_weight="1" />
+          </LinearLayout>
+
+          <View style="@style/Widget.s00pro.Compose.Divider" />
+
+          <include
+              android:id="@+id/compose_to"
+              layout="@layout/compose_recipient_row" />
+
+          <include
+              android:id="@+id/compose_cc"
+              layout="@layout/compose_recipient_row"
+              android:visibility="gone" />
+
+          <include
+              android:id="@+id/compose_bcc"
+              layout="@layout/compose_recipient_row"
+              android:visibility="gone" />
+
+          <LinearLayout style="@style/Widget.s00pro.Compose.FieldRow">
+
+            <TextView
+                android:id="@+id/compose_subject_caption"
+                style="@style/Widget.s00pro.Compose.FieldCaption" />
+
+            <EditText
+                android:id="@+id/compose_subject"
+                style="@style/Widget.s00pro.Compose.SubjectField"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:imeOptions="actionNext|flagNoExtractUi"
+                android:inputType="textEmailSubject|textCapSentences" />
+          </LinearLayout>
+
+          <View style="@style/Widget.s00pro.Compose.Divider" />
+
+          <LinearLayout
+              android:id="@+id/compose_attachments"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="vertical"
+              android:visibility="gone">
+
+            <LinearLayout
+                style="@style/Widget.s00pro.Compose.AttachmentsHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+              <TextView
+                  android:id="@+id/compose_attachments_summary"
+                  style="@style/Widget.s00pro.Compose.AttachmentsSummary"
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_weight="1" />
+
+              <com.google.android.material.button.MaterialButton
+                  android:id="@+id/compose_remove_attachments"
+                  style="@style/Widget.s00pro.Button.Text"
+                  android:layout_width="wrap_content"
+                  android:layout_height="@dimen/s00pro_compose_control_height" />
+            </LinearLayout>
+
+            <HorizontalScrollView
+                style="@style/Widget.s00pro.Compose.AttachmentsStrip"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+
+              <LinearLayout
+                  android:id="@+id/compose_attachment_tiles"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <View style="@style/Widget.s00pro.Compose.Divider" />
+          </LinearLayout>
+        </LinearLayout>
+      </com.s00promail.android.ComposeHeaderScrollView>
+
+      <WebView
+          android:id="@+id/compose_web"
+          style="@style/Widget.s00pro.Compose.Body"
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_weight="1" />
+
+      <View style="@style/Widget.s00pro.Compose.Divider" />
+
+      <HorizontalScrollView
+          android:id="@+id/compose_format_scroll"
+          style="@style/Widget.s00pro.Compose.FormatBar"
+          android:layout_width="match_parent"
+          android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/compose_format_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/s00pro_compose_format_bar_padding"
+            android:paddingEnd="@dimen/s00pro_compose_format_bar_padding" />
+      </HorizontalScrollView>
+    </LinearLayout>
+  </com.s00promail.presentation.s00proZoneLayout>
+</LinearLayout>

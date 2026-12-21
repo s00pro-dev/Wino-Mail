@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Views that layouts inflate by their Java name (com.s00promail.controls.*). Release apps trim with TrimMode=full,
+     and a view that only XML names has no managed reference, so the trimmer would remove it (or the constructor the
+     inflater calls) with its Java callable wrapper. Embedded as ILLink.Descriptors.xml; applies whenever this assembly
+     is kept. Add every new [Register]ed view here. -->
+<linker>
+  <assembly fullname="s00pro.Mail.Controls.Android">
+    <type fullname="s00pro.Mail.Controls.Android.Calendar.s00proCalendarMonthGridView" preserve="all" />
+    <type fullname="s00pro.Mail.Controls.Android.Calendar.s00proCalendarSurfaceView" preserve="all" />
+    <type fullname="s00pro.Mail.Controls.Android.Calendar.s00proCalendarWeekStripView" preserve="all" />
+    <type fullname="s00pro.Mail.Controls.Android.Common.s00proAccountIconView" preserve="all" />
+    <type fullname="s00pro.Mail.Controls.Android.Common.s00proChipView" preserve="all" />
+    <type fullname="s00pro.Mail.Controls.Android.Common.s00proContactPicture" preserve="all" />
+    <type fullname="s00pro.Mail.Controls.Android.Common.s00proInfoBar" preserve="all" />
+    <type fullname="s00pro.Mail.Controls.Android.Common.s00proUnreadPill" preserve="all" />
+    <type fullname="s00pro.Mail.Controls.Android.MailList.s00proMailRowView" preserve="all" />
+    <type fullname="s00pro.Mail.Controls.Android.Settings.s00proSettingsCard" preserve="all" />
+    <type fullname="s00pro.Mail.Controls.Android.Settings.s00proSettingsExpander" preserve="all" />
+    <type fullname="s00pro.Mail.Controls.Android.Settings.s00proSettingsGroup" preserve="all" />
+    <type fullname="s00pro.Mail.Controls.Android.Shell.s00proShellRowView" preserve="all" />
+  </assembly>
+</linker>

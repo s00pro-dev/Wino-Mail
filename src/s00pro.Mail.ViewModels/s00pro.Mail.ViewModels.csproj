@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFrameworks Condition="'$(s00proTargetPlatform)' == 'Windows'">net10.0;net10.0-windows10.0.26100.0</TargetFrameworks>
+		<TargetFramework Condition="'$(s00proTargetPlatform)' != 'Windows'">net10.0</TargetFramework>
+		<Platforms>x64</Platforms>
+		<RuntimeIdentifiers Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0-windows'))">win-x64</RuntimeIdentifiers>
+		<AccelerateBuildsInVisualStudio>true</AccelerateBuildsInVisualStudio>
+		<ProduceReferenceAssembly>true</ProduceReferenceAssembly>
+		<IsTrimmable>true</IsTrimmable>
+		<EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+		<TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	</PropertyGroup>
+	<PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0-windows'))">
+		<DefineConstants>$(DefineConstants);WINRT_EXPOSED</DefineConstants>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Mvvm" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+		<PackageReference Include="EmailValidation" />
+		<PackageReference Include="TimePeriodLibrary.NET" />
+		<PackageReference Include="Microsoft.Identity.Client" />
+		<PackageReference Include="MimeKit" />
+		<PackageReference Include="Microsoft.Windows.CsWinRT" Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0-windows'))" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\s00pro.Core.Domain\s00pro.Core.Domain.csproj" />
+		<ProjectReference Include="..\s00pro.Core\s00pro.Core.csproj" />
+		<ProjectReference Include="..\..\controls\s00pro.Mail.Controls.Core\s00pro.Mail.Controls.Core.csproj" />
+		<ProjectReference Include="..\s00pro.Messages\s00pro.Messaging.csproj" />
+		<ProjectReference Include="..\s00pro.Services\s00pro.Services.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="Helpers\" />
+	</ItemGroup>
+</Project>

@@ -6,10 +6,10 @@ scripts/**/*.sh text eol=lf
 
 # Magika assets are checked against pinned SHA-256 hashes at load time. Keep their bytes
 # exactly as committed so a Windows checkout with core.autocrlf does not turn LF into CRLF.
-src/Wino.Core.ML/Models/Magika/** -text
+src/s00pro.Core.ML/Models/Magika/** -text
 
 # Redistributable Visual C++ runtime DLLs bundled for onnxruntime.dll.
-src/Wino.Core.ML/NativeRuntime/** -text
+src/s00pro.Core.ML/NativeRuntime/** -text
 
 # Lab shell scripts run inside Linux containers.
 tools/lab/**/*.sh text eol=lf

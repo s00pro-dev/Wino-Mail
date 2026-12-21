@@ -19,7 +19,7 @@ mono_crash.*
 # Build results
 [Dd]ebug/
 # Android Debug-only activities are source, not build output.
-!/src/Wino.Mail.Android/Views/Debug/
+!/src/s00pro.Mail.Android/Views/Debug/
 [Dd]ebugPublic/
 [Rr]elease/
 [Rr]eleases/
@@ -187,9 +187,9 @@ publish/
 # Note: Comment the next line if you want to checkin your web deploy settings,
 # but database connection strings (with potential passwords) will be unencrypted
 *.pubxml
-!src/Wino.Mail.WinUI/Properties/PublishProfiles/win-x86.pubxml
-!src/Wino.Mail.WinUI/Properties/PublishProfiles/win-x64.pubxml
-!src/Wino.Mail.WinUI/Properties/PublishProfiles/win-arm64.pubxml
+!src/s00pro.Mail.WinUI/Properties/PublishProfiles/win-x86.pubxml
+!src/s00pro.Mail.WinUI/Properties/PublishProfiles/win-x64.pubxml
+!src/s00pro.Mail.WinUI/Properties/PublishProfiles/win-arm64.pubxml
 *.publishproj
 
 # Microsoft Azure Web App publish settings. Comment the next line if you want to
@@ -374,10 +374,10 @@ FodyWeavers.xsd
 !.vscode/launch.json
 !.vscode/extensions.json
 *.code-workspace
-!/WinoMail.Windows.code-workspace
-!/WinoMail.MacOS.code-workspace
-!/WinoMail.iOS.code-workspace
-!/WinoMail.Android.code-workspace
+!/s00proMail.Windows.code-workspace
+!/s00proMail.MacOS.code-workspace
+!/s00proMail.iOS.code-workspace
+!/s00proMail.Android.code-workspace
 
 # Local History for Visual Studio Code
 .history/
@@ -392,28 +392,28 @@ FodyWeavers.xsd
 # JetBrains Rider
 .idea/
 *.sln.iml
-.vs/Wino/v16/.suo
-.vs/Wino/v16/.suo
+.vs/s00pro/v16/.suo
+.vs/s00pro/v16/.suo
 *.v2
-Wino/obj/x86/Debug/App.g.cs
-Wino/obj/x86/Debug/DesignTimeResolveAssemblyReferencesInput.cache
-Wino/obj/x86/Debug/XamlSaveStateFile.xml
-.vs/Wino/v16/.suo
-.vs/Wino/DesignTimeBuild/.dtbcache.v2
-.vs/Wino/v16/.suo
+s00pro/obj/x86/Debug/App.g.cs
+s00pro/obj/x86/Debug/DesignTimeResolveAssemblyReferencesInput.cache
+s00pro/obj/x86/Debug/XamlSaveStateFile.xml
+.vs/s00pro/v16/.suo
+.vs/s00pro/DesignTimeBuild/.dtbcache.v2
+.vs/s00pro/v16/.suo
 *.v2
-Wino/obj/x86/Debug/XamlSaveStateFile.xml
-Wino/obj/x86/Debug/DesignTimeResolveAssemblyReferencesInput.cache
-Wino/obj/x86/Debug/XamlSaveStateFile.xml
-Wino/obj/x86/Debug/XamlSaveStateFile.xml
+s00pro/obj/x86/Debug/XamlSaveStateFile.xml
+s00pro/obj/x86/Debug/DesignTimeResolveAssemblyReferencesInput.cache
+s00pro/obj/x86/Debug/XamlSaveStateFile.xml
+s00pro/obj/x86/Debug/XamlSaveStateFile.xml
 *.cache
-.vs/Wino/v16/.suo
+.vs/s00pro/v16/.suo
 /.claude/settings.local.json
 /prototypes
 .proto/
 /.prototypes
 docs/design-prototypes/*
-!/docs/design-prototypes/wino-design-guideline.html
+!/docs/design-prototypes/s00pro-design-guideline.html
 /docs/blog
 /docs/*
 # Track only the platform guides below; other local documents under docs stay ignored.
@@ -428,8 +428,8 @@ docs/design-prototypes/*
 !/docs/releases-android.md
 !/docs/macos-design-decisions.md
 !/docs/ios-design-decisions.md
-!/docs/wino-assistant-plan.md
-!/docs/wino-assistant-status.md
+!/docs/s00pro-assistant-plan.md
+!/docs/s00pro-assistant-status.md
 !/docs/android-design-decisions.md
 !/docs/android-port-investigation.md
 !/docs/macos-shared-logic-roadmap.md

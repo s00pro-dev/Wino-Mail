@@ -1,7 +1,7 @@
 #requires -Version 7.2
 <#
 .SYNOPSIS
-Build changed Debug x64 inputs, then deploy and launch the WinoMail.Debug development package.
+Build changed Debug x64 inputs, then deploy and launch the s00proMail.Debug development package.
 .DESCRIPTION
 F5 uses this single helper to avoid the SDK's repeated XAML work on unchanged inputs.
 State is local to artifacts/f5. Failed runs never become a reusable build.
@@ -11,9 +11,9 @@ Ignore saved state, for example after changing external build tools or environme
 Deploy locally (the default) or in Windows Sandbox using WinApp CLI 0.7.1 or later. A Sandbox launch always starts
 with the host's fixed-version WebView2 runtime and, once per Sandbox, the remote mail lab accounts.
 .PARAMETER Reseed
-Sandbox only: replace the guest's Wino database with freshly generated lab accounts even if it was seeded before.
+Sandbox only: replace the guest's s00pro database with freshly generated lab accounts even if it was seeded before.
 .PARAMETER NoAccounts
-Sandbox only: start Wino with no accounts, for example to work on the welcome window. The guest's Wino database and
+Sandbox only: start s00pro with no accounts, for example to work on the welcome window. The guest's s00pro database and
 credentials are removed, so the next launch without this switch seeds the lab accounts again.
 #>
 [CmdletBinding()]
@@ -27,7 +27,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-function Get-WinoInputFiles([string]$Root) {
+function Get-s00proInputFiles([string]$Root) {
     $excluded = @('bin', 'obj', 'artifacts', 'AppPackages', 'BundleArtifacts', '.git', '.vs', 'node_modules')
     $pending = [Collections.Generic.Stack[string]]::new()
     foreach ($folder in @('src', 'controls', 'icons', 'build', '.config')) {
@@ -44,25 +44,25 @@ function Get-WinoInputFiles([string]$Root) {
     Get-ChildItem -LiteralPath $Root -File -Force | Where-Object {
         $_.Extension -in @('.props', '.targets', '.json', '.config', '.sln', '.slnx', '.rsp') -or $_.Name -eq '.editorconfig'
     } | ForEach-Object FullName
-    Join-Path $Root 'scripts/development/windows/start-wino.ps1'
-    Join-Path $Root 'scripts/release/windows/WinoPackageProfile.ps1'
+    Join-Path $Root 'scripts/development/windows/start-s00pro.ps1'
+    Join-Path $Root 'scripts/release/windows/s00proPackageProfile.ps1'
     Get-ChildItem -LiteralPath (Join-Path $Root 'scripts/development/windows/DebugAssets') -File -Recurse -Force | ForEach-Object FullName
     $nugetConfig = Join-Path $env:APPDATA 'NuGet/NuGet.Config'
     if (Test-Path -LiteralPath $nugetConfig) { $nugetConfig }
 }
 
-function Get-WinoInputHash([string]$Root, [string]$ToolVersions) {
+function Get-s00proInputHash([string]$Root, [string]$ToolVersions) {
     $records = [Collections.Generic.List[string]]::new()
     $records.Add("Debug|x64|win-x64|$ToolVersions")
-    foreach ($file in (Get-WinoInputFiles $Root | Sort-Object -Unique)) {
+    foreach ($file in (Get-s00proInputFiles $Root | Sort-Object -Unique)) {
         $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash
         $records.Add("$([IO.Path]::GetRelativePath($Root, $file))|$hash")
     }
     [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($records -join "`n"))))
 }
 
-function Get-WinoOutputHash([string]$Output) {
-    foreach ($required in @('Wino.Mail.WinUI.exe', 'Wino.Mail.WinUI.dll', 'Wino.Mail.WinUI.pdb', 'AppX/AppxManifest.xml', 'AppX/Wino.Mail.WinUI.exe')) {
+function Get-s00proOutputHash([string]$Output) {
+    foreach ($required in @('s00pro.Mail.WinUI.exe', 's00pro.Mail.WinUI.dll', 's00pro.Mail.WinUI.pdb', 'AppX/AppxManifest.xml', 'AppX/s00pro.Mail.WinUI.exe')) {
         if (-not (Test-Path -LiteralPath (Join-Path $Output $required) -PathType Leaf)) { return '' }
     }
     # Check the complete output inventory, including dependencies and the deployed layout.
@@ -73,7 +73,7 @@ function Get-WinoOutputHash([string]$Output) {
     [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($records -join "`n"))))
 }
 
-function Stop-WinoDebugPackage([string]$ProfilePath, [string]$Target = 'local') {
+function Stop-s00proDebugPackage([string]$ProfilePath, [string]$Target = 'local') {
     $releaseProfile = Get-Content -LiteralPath $ProfilePath -Raw | ConvertFrom-Json
     $identity = @{ Name = [string]$releaseProfile.PackageName; Publisher = [string]$releaseProfile.Publisher }
     # This block also runs under Windows PowerShell 5.1 in the guest.
@@ -110,7 +110,7 @@ function Stop-WinoDebugPackage([string]$ProfilePath, [string]$Target = 'local') 
 }
 
 function Get-SandboxWebView2Runtime {
-    $root = if ($env:WINO_SANDBOX_WEBVIEW2) { $env:WINO_SANDBOX_WEBVIEW2 } else { Join-Path $HOME '.wino-lab/sandbox/webview2' }
+    $root = if ($env:s00pro_SANDBOX_WEBVIEW2) { $env:s00pro_SANDBOX_WEBVIEW2 } else { Join-Path $HOME '.s00pro-lab/sandbox/webview2' }
     if (-not (Test-Path -LiteralPath $root)) { return $null }
     if (Test-Path -LiteralPath (Join-Path $root 'msedgewebview2.exe') -PathType Leaf) { return Get-Item -LiteralPath $root }
     Get-ChildItem -LiteralPath $root -Directory |
@@ -121,16 +121,16 @@ function Get-SandboxWebView2Runtime {
 
 function Initialize-SandboxWebView2 {
     # Windows Sandbox has no WebView2 Runtime, and the guest must not download one, so the fixed-version runtime
-    # kept on this machine is copied in and named through WEBVIEW2_BROWSER_EXECUTABLE_FOLDER before Wino starts.
+    # kept on this machine is copied in and named through WEBVIEW2_BROWSER_EXECUTABLE_FOLDER before s00pro starts.
     $runtime = Get-SandboxWebView2Runtime
     if (-not $runtime) {
-        Write-Warning ('No fixed-version WebView2 runtime found under ~/.wino-lab/sandbox/webview2 (or WINO_SANDBOX_WEBVIEW2). ' +
+        Write-Warning ('No fixed-version WebView2 runtime found under ~/.s00pro-lab/sandbox/webview2 (or s00pro_SANDBOX_WEBVIEW2). ' +
             'Mail rendering and the composer will not work in Sandbox. See docs/harness/development-windows.md.')
         return
     }
     $version = $runtime.Name -replace '^.*?(\d+(\.\d+){3}).*$', '$1'
     $relative = "webview2/$version"
-    Write-Host "Wino F5: copying WebView2 runtime $version into Sandbox."
+    Write-Host "s00pro F5: copying WebView2 runtime $version into Sandbox."
     & winapp target push sandbox $runtime.FullName $relative -q
     if ($LASTEXITCODE) { throw "Copying the WebView2 runtime into Sandbox failed with exit code $LASTEXITCODE." }
 
@@ -164,9 +164,9 @@ function Invoke-SandboxScript([scriptblock]$Script, [hashtable]$Arguments = @{})
 function Initialize-SandboxAccounts([string]$Root, [string]$PackageName, [switch]$Reseed) {
     # The guest starts empty, so the lab accounts are generated inside it once per Sandbox. Credentials are DPAPI
     # items bound to the guest user, which is why the generator runs there and not on the host.
-    $fixtures = Join-Path $HOME '.wino-lab/fixtures.json'
+    $fixtures = Join-Path $HOME '.s00pro-lab/fixtures.json'
     if (-not (Test-Path -LiteralPath $fixtures -PathType Leaf)) {
-        Write-Warning 'The lab manifest ~/.wino-lab/fixtures.json does not exist, so Sandbox starts without accounts. The owner sets it up with scripts/lab/windows/lab.ps1 manifest.'
+        Write-Warning 'The lab manifest ~/.s00pro-lab/fixtures.json does not exist, so Sandbox starts without accounts. The owner sets it up with scripts/lab/windows/lab.ps1 manifest.'
         return
     }
 
@@ -174,24 +174,24 @@ function Initialize-SandboxAccounts([string]$Root, [string]$PackageName, [switch
         param([string]$Name)
         $ProgressPreference = 'SilentlyContinue'
         $Family = (Get-AppxPackage -Name $Name | Select-Object -First 1).PackageFamilyName
-        if ($Family -and (Test-Path -LiteralPath (Join-Path $env:LOCALAPPDATA "Packages\$Family\LocalState\wino-lab.seeded"))) { exit 3 }
+        if ($Family -and (Test-Path -LiteralPath (Join-Path $env:LOCALAPPDATA "Packages\$Family\LocalState\s00pro-lab.seeded"))) { exit 3 }
         exit 0
     }
     $seeded = (Invoke-SandboxScript $probe @{ Name = $PackageName }) -eq 3
     if ($seeded -and -not $Reseed) {
-        Write-Host 'Wino F5: Sandbox already has the lab accounts; keeping its data (use -Reseed to replace it).'
+        Write-Host 's00pro F5: Sandbox already has the lab accounts; keeping its data (use -Reseed to replace it).'
         return
     }
 
-    Write-Host 'Wino F5: generating the lab accounts inside Sandbox.'
+    Write-Host 's00pro F5: generating the lab accounts inside Sandbox.'
     $generator = Join-Path $Root 'artifacts/sandbox/generator'
     $project = Join-Path $Root 'tools/lab/DatabaseGenerator/DatabaseGenerator.csproj'
     & dotnet publish $project -c Debug -p:Platform=x64 -r win-x64 --self-contained true -o $generator -v:q -nologo
     if ($LASTEXITCODE) { throw "Publishing the lab database generator failed with exit code $LASTEXITCODE." }
 
-    & winapp target push sandbox $generator 'wino-lab/generator' -q
+    & winapp target push sandbox $generator 's00pro-lab/generator' -q
     if ($LASTEXITCODE) { throw "Copying the lab generator into Sandbox failed with exit code $LASTEXITCODE." }
-    & winapp target push sandbox $fixtures 'wino-lab/fixtures.json' -q
+    & winapp target push sandbox $fixtures 's00pro-lab/fixtures.json' -q
     if ($LASTEXITCODE) { throw "Copying the lab manifest into Sandbox failed with exit code $LASTEXITCODE." }
 
     $seed = {
@@ -200,7 +200,7 @@ function Initialize-SandboxAccounts([string]$Root, [string]$PackageName, [switch
         $ProgressPreference = 'SilentlyContinue'
         $Family = (Get-AppxPackage -Name $Name | Select-Object -First 1).PackageFamilyName
         if (-not $Family) { throw "The package $Name is not registered in Sandbox." }
-        $work = 'C:\WinApp\work\wino-lab'
+        $work = 'C:\WinApp\work\s00pro-lab'
         $out = Join-Path $work 'out'
         $fixtures = Join-Path $work 'fixtures.json'
         try {
@@ -213,21 +213,21 @@ function Initialize-SandboxAccounts([string]$Root, [string]$PackageName, [switch
             $localState = Join-Path $env:LOCALAPPDATA "Packages\$Family\LocalState"
             New-Item -ItemType Directory -Path $localState -Force | Out-Null
             Get-ChildItem -LiteralPath $localState -Force |
-                Where-Object { $_.Name -like 'Wino210.db*' -or $_.Name -in @('secure', 'credentials') } |
+                Where-Object { $_.Name -like 's00pro210.db*' -or $_.Name -in @('secure', 'credentials') } |
                 Remove-Item -Recurse -Force
-            Copy-Item -LiteralPath (Join-Path $out 'Wino210.db') -Destination $localState
+            Copy-Item -LiteralPath (Join-Path $out 's00pro210.db') -Destination $localState
             Copy-Item -LiteralPath (Join-Path $out 'secure') -Destination $localState -Recurse
-            Set-Content -LiteralPath (Join-Path $localState 'wino-lab.seeded') -Value (Get-Date -Format o)
+            Set-Content -LiteralPath (Join-Path $localState 's00pro-lab.seeded') -Value (Get-Date -Format o)
         } finally {
             # The manifest and the generator's account list carry the lab password.
             Remove-Item -LiteralPath $fixtures, $out -Recurse -Force -ErrorAction SilentlyContinue
         }
     }
-    if (Invoke-SandboxScript $seed @{ Name = $PackageName }) { throw 'Seeding the lab accounts in Sandbox failed. Wino was not launched.' }
+    if (Invoke-SandboxScript $seed @{ Name = $PackageName }) { throw 'Seeding the lab accounts in Sandbox failed. s00pro was not launched.' }
 }
 
 function Clear-SandboxAccounts([string]$PackageName) {
-    Write-Host 'Wino F5: starting Sandbox without accounts; removing the guest Wino database and credentials.'
+    Write-Host 's00pro F5: starting Sandbox without accounts; removing the guest s00pro database and credentials.'
     $clear = {
         param([string]$Name)
         $ErrorActionPreference = 'Stop'
@@ -237,13 +237,13 @@ function Clear-SandboxAccounts([string]$PackageName) {
         $localState = Join-Path $env:LOCALAPPDATA "Packages\$Family\LocalState"
         if (-not (Test-Path -LiteralPath $localState)) { return }
         Get-ChildItem -LiteralPath $localState -Force |
-            Where-Object { $_.Name -like 'Wino210.db*' -or $_.Name -in @('secure', 'credentials', 'wino-lab.seeded') } |
+            Where-Object { $_.Name -like 's00pro210.db*' -or $_.Name -in @('secure', 'credentials', 's00pro-lab.seeded') } |
             Remove-Item -Recurse -Force
     }
-    if (Invoke-SandboxScript $clear @{ Name = $PackageName }) { throw 'Removing the guest Wino data failed. Wino was not launched.' }
+    if (Invoke-SandboxScript $clear @{ Name = $PackageName }) { throw 'Removing the guest s00pro data failed. s00pro was not launched.' }
 }
 
-function Start-SandboxWino([string]$PackageName) {
+function Start-Sandboxs00pro([string]$PackageName) {
     $launch = {
         param([string]$Name)
         $ProgressPreference = 'SilentlyContinue'
@@ -251,20 +251,20 @@ function Start-SandboxWino([string]$PackageName) {
         if (-not $Family) { exit 1 }
         Start-Process explorer.exe "shell:AppsFolder\$Family!App"
         for ($attempt = 0; $attempt -lt 60; $attempt++) {
-            $process = Get-Process -Name Wino.Mail.WinUI -ErrorAction SilentlyContinue | Select-Object -First 1
-            if ($process) { "Wino F5: Wino is running in Sandbox (process $($process.Id); winapp ui ... --on sandbox -a $($process.Id))."; exit 0 }
+            $process = Get-Process -Name s00pro.Mail.WinUI -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($process) { "s00pro F5: s00pro is running in Sandbox (process $($process.Id); winapp ui ... --on sandbox -a $($process.Id))."; exit 0 }
             Start-Sleep -Seconds 1
         }
         exit 1
     }
-    if (Invoke-SandboxScript $launch @{ Name = $PackageName }) { throw 'Wino did not start in Sandbox within 60 seconds.' }
+    if (Invoke-SandboxScript $launch @{ Name = $PackageName }) { throw 's00pro did not start in Sandbox within 60 seconds.' }
 }
 
-function Start-Wino([string]$Root, [switch]$ForceBuild, [ValidateSet('local', 'sandbox')][string]$Target = 'local', [switch]$Reseed, [switch]$NoAccounts) {
+function Start-s00pro([string]$Root, [switch]$ForceBuild, [ValidateSet('local', 'sandbox')][string]$Target = 'local', [switch]$Reseed, [switch]$NoAccounts) {
     if ($Reseed -and $NoAccounts) { throw '-Reseed and -NoAccounts cannot be combined.' }
     if (($Reseed -or $NoAccounts) -and $Target -ne 'sandbox') { throw '-Reseed and -NoAccounts apply only to -Target sandbox.' }
-    $app = Join-Path $Root 'src/Wino.Mail.WinUI'
-    $project = Join-Path $app 'Wino.Mail.WinUI.csproj'
+    $app = Join-Path $Root 'src/s00pro.Mail.WinUI'
+    $project = Join-Path $app 's00pro.Mail.WinUI.csproj'
     $framework = ([xml](Get-Content -LiteralPath $project -Raw)).SelectSingleNode('/Project/PropertyGroup/TargetFramework').InnerText
     $output = Join-Path $app "bin/x64/Debug/$framework/win-x64"
     $stateDirectory = Join-Path $Root 'artifacts/f5'
@@ -279,8 +279,8 @@ function Start-Wino([string]$Root, [switch]$ForceBuild, [ValidateSet('local', 's
         $winappVersion = & winapp --version
         if ($LASTEXITCODE) { throw 'Cannot determine the WinApp CLI version.' }
         $versions = "$sdk|$winappVersion"
-        $inputs = Get-WinoInputHash $Root $versions
-        $outputs = Get-WinoOutputHash $output
+        $inputs = Get-s00proInputHash $Root $versions
+        $outputs = Get-s00proOutputHash $output
         $saved = $null
         if (Test-Path -LiteralPath $statePath) {
             try { $saved = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json -AsHashtable } catch { }
@@ -291,33 +291,33 @@ function Start-Wino([string]$Root, [switch]$ForceBuild, [ValidateSet('local', 's
         $profilePath = Join-Path $app 'release-profile.Debug.json'
         $packageName = [string](Get-Content -LiteralPath $profilePath -Raw | ConvertFrom-Json).PackageName
         # The host app and its tray process run from the build output that Sandbox deployment also rewrites.
-        Stop-WinoDebugPackage -ProfilePath $profilePath -Target local
+        Stop-s00proDebugPackage -ProfilePath $profilePath -Target local
         if ($Target -eq 'sandbox') {
-            Stop-WinoDebugPackage -ProfilePath $profilePath -Target sandbox
+            Stop-s00proDebugPackage -ProfilePath $profilePath -Target sandbox
             Initialize-SandboxWebView2
         }
         # Invalidate before starting: build or deployment failure must force the next run to build.
         [IO.File]::WriteAllText($statePath, '{}')
-        # Sandbox registers without launching, so WebView2 and the accounts are in place before Wino first starts.
+        # Sandbox registers without launching, so WebView2 and the accounts are in place before s00pro first starts.
         $runArgs = @('run', $project, '-c', 'Debug', '--arch', 'x64')
         $runArgs += if ($Target -eq 'sandbox') { @('--on', 'sandbox', '--no-launch') } else { @('--detach') }
         if ($reuse) {
-            Write-Host 'Wino F5: inputs and output are unchanged; deploying with --no-build.'
+            Write-Host 's00pro F5: inputs and output are unchanged; deploying with --no-build.'
             $runArgs += '--no-build'
         } else {
-            Write-Host 'Wino F5: inputs, tools, or output changed (or no saved build); building before deployment.'
+            Write-Host 's00pro F5: inputs, tools, or output changed (or no saved build); building before deployment.'
         }
         & winapp @runArgs
         if ($LASTEXITCODE) { throw "WinApp failed with exit code $LASTEXITCODE. Build state was not saved." }
         if ($Target -eq 'sandbox') {
             if ($NoAccounts) { Clear-SandboxAccounts -PackageName $packageName }
             else { Initialize-SandboxAccounts -Root $Root -PackageName $packageName -Reseed:$Reseed }
-            Start-SandboxWino -PackageName $packageName
+            Start-Sandboxs00pro -PackageName $packageName
         }
 
-        $finalOutputs = Get-WinoOutputHash $output
+        $finalOutputs = Get-s00proOutputHash $output
         if ($finalOutputs -eq '') { throw 'WinApp completed, but required Debug output is missing. Build state was not saved.' }
-        if ((Get-WinoInputHash $Root $versions) -ne $inputs) {
+        if ((Get-s00proInputHash $Root $versions) -ne $inputs) {
             Write-Warning 'Inputs changed during this run. The next F5 will build again.'
             return
         }
@@ -329,6 +329,6 @@ function Start-Wino([string]$Root, [switch]$ForceBuild, [ValidateSet('local', 's
 }
 
 if ($MyInvocation.InvocationName -ne '.') {
-    if (-not $IsWindows) { throw 'The Wino F5 helper deploys the Windows MSIX package and requires Windows.' }
-    Start-Wino -Root ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))) -ForceBuild:$ForceBuild -Target $Target -Reseed:$Reseed -NoAccounts:$NoAccounts
+    if (-not $IsWindows) { throw 'The s00pro F5 helper deploys the Windows MSIX package and requires Windows.' }
+    Start-s00pro -Root ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))) -ForceBuild:$ForceBuild -Target $Target -Reseed:$Reseed -NoAccounts:$NoAccounts
 }

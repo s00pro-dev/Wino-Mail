@@ -3,8 +3,8 @@
     python icons/tools/import_icon_sets.py            # write icons/sets/<Set>.json
     python icons/tools/import_icon_sets.py --check    # exit 1 if the committed set files are stale
 
-icons/sets.json maps every Wino icon (except brand marks) to a glyph name in each source library. This
-script reads those glyphs from the package tarballs, maps each library's grid onto the WinoIcons em and
+icons/sets.json maps every s00pro icon (except brand marks) to a glyph name in each source library. This
+script reads those glyphs from the package tarballs, maps each library's grid onto the s00proIcons em and
 writes one file per set with em-space path data:
 
   "glyph"   the outline, or the filled glyph for icons marked "filled"
@@ -26,7 +26,7 @@ import tarfile
 import urllib.request
 import xml.etree.ElementTree as ET
 
-from wino_icons import ICONS_DIR, REPO_ROOT, SETS_DIR, load_manifest, load_sets, union_path_data
+from s00pro_icons import ICONS_DIR, REPO_ROOT, SETS_DIR, load_manifest, load_sets, union_path_data
 
 CACHE_DIR = ICONS_DIR / ".cache"
 

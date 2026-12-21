@@ -1,18 +1,18 @@
-"""Build the Wino icon fonts from icons/manifest.json and icons/svg.
+"""Build the s00pro icon fonts from icons/manifest.json and icons/svg.
 
-    python icons/tools/build_fonts.py                 # write the fonts into Wino.Mail.WinUI/Assets
+    python icons/tools/build_fonts.py                 # write the fonts into s00pro.Mail.WinUI/Assets
     python icons/tools/build_fonts.py --check         # exit 1 if the committed fonts are stale
     python icons/tools/build_fonts.py --verify-against old.ttf   # compare outlines with another font
     python icons/tools/build_fonts.py --preview out.html          # glyph sheet for a browser
 
 Every icon set gets three fonts from the same outlines:
-  WinoIcons.ttf               monochrome, every glyph follows Foreground
-  WinoIconsColor-Light.ttf    COLR v0: accent layer (palette color) under the base layer (foreground)
-  WinoIconsColor-Dark.ttf     same layers, dark palette
+  s00proIcons.ttf               monochrome, every glyph follows Foreground
+  s00proIconsColor-Light.ttf    COLR v0: accent layer (palette color) under the base layer (foreground)
+  s00proIconsColor-Dark.ttf     same layers, dark palette
 
 The Classic set comes from manifest.json and icons/svg. The other sets (icons/sets.json, imported into
 icons/sets/<Set>.json by import_icon_sets.py) replace the outlines and accent layers of the icons they map
-and are named WinoIcons<Set>.ttf, WinoIcons<Set>Color-Light.ttf and WinoIcons<Set>Color-Dark.ttf in icons/fonts.
+and are named s00proIcons<Set>.ttf, s00proIcons<Set>Color-Light.ttf and s00proIcons<Set>Color-Dark.ttf in icons/fonts.
 Every set keeps the manifest's codepoints. Windows draws Classic; macOS, iOS and Android each bundle their own set.
 
 Glyphs with a fixed "color" (brand logos) are a single colored layer in all three fonts.
@@ -182,7 +182,7 @@ def build_font(manifest: dict, spec: dict, set_glyphs: dict | None = None) -> by
         sTypoLineGap=0,
         usWinAscent=ascent,
         usWinDescent=descent,
-        achVendID="WINO",
+        achVendID="s00pro",
         fsType=0,
     )
     fb.setupPost()
@@ -286,7 +286,7 @@ def write_preview(manifest: dict, fonts: dict[str, bytes], out: Path) -> None:
             for label, fam in (("Mono", specs["mono"]["family"]), ("Colorful", specs[theme]["family"])):
                 sections.append(f'<section class="{theme}" style="--f:\'{fam}\'"><h2>{set_name} · {theme.title()} · {label}</h2><div class="grid">{grid}</div></section>')
     out.write_text(
-        f"""<!doctype html><html><head><meta charset="utf-8"><title>Wino icons</title><style>
+        f"""<!doctype html><html><head><meta charset="utf-8"><title>s00pro icons</title><style>
 {''.join(faces)}
 body{{margin:0;font:12px 'Segoe UI',sans-serif}}section{{padding:16px 20px}}
 .light{{background:#f9f9f9;color:#1a1a1a}}.dark{{background:#202020;color:#fff}}

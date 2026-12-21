@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Android twins of s00pro.Mail.Controls.UIKit: the s00pro mail row and its RecyclerView adapter over the shared
+       MailListProjection, shell rows, settings cards and expanders, info bar, badges, avatars and chips. Rows and cards
+       are XML layouts with native Views and Material Components. Rules come from s00pro.Mail.Controls.Core and
+       s00pro.Presentation.Core; references no platform service project and no ViewModel. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <s00proTargetPlatform>Android</s00proTargetPlatform>
+    <RootNamespace>s00pro.Mail.Controls.Android</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/s00pro.Core.Domain/s00pro.Core.Domain.csproj" />
+    <ProjectReference Include="../s00pro.Mail.Controls.Core/s00pro.Mail.Controls.Core.csproj" />
+    <ProjectReference Include="../s00pro.Presentation.Core/s00pro.Presentation.Core.csproj" />
+    <ProjectReference Include="../s00pro.Presentation.Android/s00pro.Presentation.Android.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Xamarin.Google.Android.Material" />
+  </ItemGroup>
+  <!-- Trimming roots for the views layouts inflate by Java name (Release apps use TrimMode=full). -->
+  <ItemGroup>
+    <EmbeddedResource Include="ILLink.Descriptors.xml" LogicalName="ILLink.Descriptors.xml" />
+  </ItemGroup>
+</Project>

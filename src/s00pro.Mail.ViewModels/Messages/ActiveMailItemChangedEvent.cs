@@ -1,0 +1,17 @@
+﻿using s00pro.Mail.ViewModels.Data;
+
+namespace s00pro.Mail.ViewModels.Messages;
+
+/// <summary>
+/// When active mail item in the reader is updated.
+/// </summary>
+public class ActiveMailItemChangedEvent
+{
+    public ActiveMailItemChangedEvent(MailItemViewModel selectedMailItemViewModel)
+    {
+        // SelectedMailItemViewModel can be null.
+        SelectedMailItemViewModel = selectedMailItemViewModel;
+    }
+
+    public MailItemViewModel SelectedMailItemViewModel { get; set; }
+}

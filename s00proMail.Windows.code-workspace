@@ -1,0 +1,13 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "dotnet.defaultSolution": "s00proMail.slnx",
+    "winapp.appDirectories": [
+      "src/s00pro.Mail.WinUI"
+    ]
+  }
+}

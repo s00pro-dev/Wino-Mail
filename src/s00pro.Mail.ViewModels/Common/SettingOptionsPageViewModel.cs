@@ -1,0 +1,429 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
+using s00pro.Core.Domain;
+using s00pro.Core.Domain.Entities.Shared;
+using s00pro.Core.Domain.Enums;
+using s00pro.Core.Domain.Interfaces;
+using s00pro.Core.Domain.Models.Navigation;
+using s00pro.Core.Domain.Models.Personalization;
+using s00pro.Core.Domain.Models.Settings;
+using s00pro.Core.Domain.Models.Translations;
+using s00pro.Core.Extensions;
+using s00pro.Core.ViewModels.Data;
+using s00pro.Mail.ViewModels.Data;
+using s00pro.Messaging.Client.Navigation;
+using s00pro.Messaging.UI;
+
+namespace s00pro.Core.ViewModels;
+
+public partial class SettingOptionsPageViewModel : CoreBaseViewModel
+{
+    private readonly IExternalLauncher _externalLauncher;
+    private readonly IAppMetadataService _appMetadataService;
+    private readonly IAccountService _accountService;
+    private readonly IMimeFileService _mimeFileService;
+    private readonly ITranslationService _translationService;
+    private readonly INewThemeService _newThemeService;
+    private readonly IPreferencesService _preferencesService;
+    private readonly IKnownImapProviderCatalog _providerCatalog;
+    public IPlatformCapabilities PlatformCapabilities { get; }
+    private bool _isInitializingSettings;
+    private bool _isAppearanceSelectionPaused;
+
+    public string GitHubUrl => AppUrls.GitHub;
+    public string PaypalUrl => AppUrls.Paypal;
+    public string WebsiteUrl => AppUrls.Website;
+    public string PrivacyPolicyUrl => AppUrls.PrivacyPolicy;
+
+    public ObservableCollection<SettingsNavigationItemInfo> SearchSuggestions { get; } = [];
+    public ObservableCollection<IAccountProviderDetailViewModel> Accounts { get; } = [];
+    public ObservableCollection<AppColorViewModel> Colors { get; } = [];
+
+    public List<ElementThemeContainer> ElementThemes { get; } =
+    [
+        new(ApplicationElementTheme.Default, Translator.ElementTheme_Default),
+        new(ApplicationElementTheme.Light, Translator.ElementTheme_Light),
+        new(ApplicationElementTheme.Dark, Translator.ElementTheme_Dark),
+    ];
+
+    public bool HasAccounts => Accounts.Count > 0;
+
+    [ObservableProperty]
+    public partial string VersionText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string AccountSummaryText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial int AccountCount { get; set; }
+
+    [ObservableProperty]
+    public partial bool Iss00proAccountSignedIn { get; set; }
+
+    /// <summary>The signed-in s00pro Account's name, or its address when it has no name.</summary>
+    [ObservableProperty]
+    public partial string s00proAccountDisplayName { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string s00proAccountEmail { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string? s00proAccountAvatarPath { get; set; }
+
+    [ObservableProperty]
+    public partial string StorageSummaryText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string SearchQuery { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial List<AppLanguageModel> AvailableLanguages { get; set; } = [];
+
+    [ObservableProperty]
+    public partial AppLanguageModel SelectedLanguage { get; set; }
+
+    [ObservableProperty]
+    public partial ElementThemeContainer SelectedElementTheme { get; set; }
+
+    [ObservableProperty]
+    public partial AppColorViewModel SelectedAppColor { get; set; }
+
+    [ObservableProperty]
+    public partial bool UseAccentColor { get; set; }
+
+    public SettingOptionsPageViewModel(IExternalLauncher externalLauncher,
+                                        IAppMetadataService appMetadataService,
+                                        IAccountService accountService,
+                                        IMimeFileService mimeFileService,
+                                          ITranslationService translationService,
+                                          INewThemeService newThemeService,
+                                          IPreferencesService preferencesService,
+                                          IKnownImapProviderCatalog providerCatalog,
+                                          IPlatformCapabilities platformCapabilities)
+    {
+        _externalLauncher = externalLauncher;
+        _appMetadataService = appMetadataService;
+        _accountService = accountService;
+        _mimeFileService = mimeFileService;
+        _translationService = translationService;
+        _newThemeService = newThemeService;
+        _preferencesService = preferencesService;
+        _providerCatalog = providerCatalog;
+        PlatformCapabilities = platformCapabilities;
+    }
+
+    public override void OnNavigatedTo(NavigationMode mode, object? parameters)
+    {
+        base.OnNavigatedTo(mode, parameters);
+
+        VersionText = string.Format("{0}{1}", Translator.SettingsAboutVersion, _appMetadataService.AppVersion);
+        SearchQuery = string.Empty;
+        SearchSuggestions.Clear();
+        StorageSummaryText = Translator.SettingsHome_StorageLoading;
+        InitializeQuickSettings();
+
+        _ = LoadDashboardAsync();
+    }
+
+    protected override void RegisterRecipients()
+    {
+        base.RegisterRecipients();
+    }
+
+    protected override void UnregisterRecipients()
+    {
+        base.UnregisterRecipients();
+    }
+
+    public void UpdateSearchSuggestions(string query)
+    {
+        SearchQuery = query;
+
+        SearchSuggestions.Clear();
+
+        foreach (var result in SettingsNavigationInfoProvider.Search(query, AccountSummaryText).Take(6))
+        {
+            SearchSuggestions.Add(result);
+        }
+    }
+
+    public SettingsNavigationItemInfo GetBestSearchSuggestion(string query)
+        => SettingsNavigationInfoProvider.Search(query, AccountSummaryText).FirstOrDefault();
+
+    public void NavigateToSetting(SettingsNavigationItemInfo item)
+    {
+        if (item?.PageType is s00proPage pageType)
+        {
+            NavigateSubDetail(pageType);
+        }
+    }
+
+    public void NavigateToAccount(IAccountProviderDetailViewModel account)
+    {
+        if (account == null)
+        {
+            return;
+        }
+
+        Messenger.Send(new BreadcrumbNavigationRequested(Translator.SettingsManageAccountSettings_Title, s00proPage.ManageAccountsPage));
+
+        switch (account)
+        {
+            case AccountProviderDetailViewModel accountDetails:
+                Messenger.Send(new BreadcrumbNavigationRequested(GetAccountDetailsTitle(accountDetails.Account), s00proPage.AccountDetailsPage, accountDetails.Account.Id));
+                break;
+            case MergedAccountProviderDetailViewModel mergedAccount:
+                Messenger.Send(new BreadcrumbNavigationRequested(mergedAccount.MergedInbox.Name, s00proPage.MergedAccountDetailsPage, mergedAccount));
+                break;
+        }
+    }
+
+    public void NavigateToAddAccount()
+    {
+        Messenger.Send(new BreadcrumbNavigationRequested(Translator.SettingsManageAccountSettings_Title, s00proPage.ManageAccountsPage));
+        Messenger.Send(new BreadcrumbNavigationRequested(
+            Translator.WelcomeWizard_Step2Title,
+            s00proPage.ProviderSelectionPage,
+            ProviderSelectionNavigationContext.CreateForSettingsAddAccount()));
+    }
+
+    public void NavigateToManageAccounts()
+    {
+        Messenger.Send(new BreadcrumbNavigationRequested(Translator.SettingsManageAccountSettings_Title, s00proPage.ManageAccountsPage));
+    }
+
+    private async Task LoadDashboardAsync()
+    {
+        var accounts = (await _accountService.GetAccountsAsync().ConfigureAwait(false) ?? []).ToList();
+        var count = accounts.Count;
+        Dictionary<Guid, long> storageSizeMap = count == 0
+            ? []
+            : await _mimeFileService.GetAccountsMimeStorageSizesAsync(accounts.Select(account => account.Id)).ConfigureAwait(false);
+        var totalStorageBytes = storageSizeMap.Values.Sum();
+        var groupedAccountItems = CreateAccountItems(accounts);
+
+        await ExecuteUIThread(() =>
+        {
+            AccountCount = count;
+            AccountSummaryText = string.Format(Translator.SettingsOptions_AccountsSummary, count);
+            Accounts.Clear();
+
+            foreach (var account in groupedAccountItems)
+            {
+                Accounts.Add(account);
+            }
+
+            OnPropertyChanged(nameof(HasAccounts));
+            StorageSummaryText = totalStorageBytes == 0
+                ? Translator.SettingsHome_StorageEmptySummary
+                : string.Format(Translator.SettingsStorage_TotalUsage, totalStorageBytes.GetBytesReadable());
+
+            if (!string.IsNullOrWhiteSpace(SearchQuery))
+            {
+                UpdateSearchSuggestions(SearchQuery);
+            }
+        });
+    }
+
+    private static string GetAccountDetailsTitle(MailAccount account)
+        => !string.IsNullOrWhiteSpace(account?.Address)
+            ? string.Format(Translator.SettingsAccountDetails_NavigationTitle, account.Address)
+            : account?.Name ?? Translator.AccountDetailsPage_Title;
+
+    private void InitializeQuickSettings()
+    {
+        _isInitializingSettings = true;
+        InitializeColors();
+        InitializeLanguageOptions();
+        InitializeAppearanceOptions();
+        _isInitializingSettings = false;
+    }
+
+    private void InitializeLanguageOptions()
+    {
+        AvailableLanguages = _translationService.GetAvailableLanguages();
+        SelectedLanguage = AvailableLanguages.FirstOrDefault(language => language.Language == _preferencesService.CurrentLanguage)
+                           ?? AvailableLanguages.FirstOrDefault();
+    }
+
+    private void InitializeColors()
+    {
+        Colors.Clear();
+
+        foreach (var color in _newThemeService.GetAvailableAccountColors().Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            Colors.Add(new AppColorViewModel(color));
+        }
+
+        var systemAccentColor = _newThemeService.GetSystemAccentColorHex();
+
+        if (Colors.All(color => !string.Equals(color.Hex, systemAccentColor, StringComparison.OrdinalIgnoreCase)))
+        {
+            Colors.Add(new AppColorViewModel(systemAccentColor, true));
+        }
+        else
+        {
+            var matchingAccentColor = Colors.First(color => string.Equals(color.Hex, systemAccentColor, StringComparison.OrdinalIgnoreCase));
+            Colors.Remove(matchingAccentColor);
+            Colors.Add(new AppColorViewModel(systemAccentColor, true));
+        }
+    }
+
+    private void InitializeAppearanceOptions()
+    {
+        _isAppearanceSelectionPaused = true;
+
+        var currentAccentColor = _newThemeService.AccentColor;
+
+        if (!string.IsNullOrWhiteSpace(currentAccentColor) &&
+            Colors.All(color => !string.Equals(color.Hex, currentAccentColor, StringComparison.OrdinalIgnoreCase)))
+        {
+            Colors.Insert(0, new AppColorViewModel(currentAccentColor));
+        }
+
+        SelectedElementTheme = ElementThemes.FirstOrDefault(theme => theme.NativeTheme == _newThemeService.RootTheme)
+                               ?? ElementThemes.FirstOrDefault();
+
+        if (string.IsNullOrWhiteSpace(currentAccentColor))
+        {
+            SelectedAppColor = Colors.LastOrDefault(color => color.IsAccentColor) ?? Colors.LastOrDefault();
+            UseAccentColor = true;
+        }
+        else
+        {
+            SelectedAppColor = Colors.FirstOrDefault(color => string.Equals(color.Hex, currentAccentColor, StringComparison.OrdinalIgnoreCase))
+                               ?? Colors.FirstOrDefault();
+            UseAccentColor = SelectedAppColor?.IsAccentColor == true;
+        }
+
+        _isAppearanceSelectionPaused = false;
+    }
+
+    private List<IAccountProviderDetailViewModel> CreateAccountItems(List<MailAccount> accounts)
+    {
+        var groupedAccounts = accounts
+            .OrderBy(account => account.MergedInboxId == null ? 1 : 0)
+            .ThenBy(account => account.Order)
+            .ThenBy(account => account.Name)
+            .GroupBy(account => account.MergedInboxId);
+        var accountItems = new List<IAccountProviderDetailViewModel>();
+
+        foreach (var accountGroup in groupedAccounts)
+        {
+            if (accountGroup.Key == null)
+            {
+                accountItems.AddRange(accountGroup.Select(CreateAccountProviderDetails));
+                continue;
+            }
+
+            var mergedInbox = accountGroup.First().MergedInbox;
+            var holdingAccounts = accountGroup
+                .Select(CreateAccountProviderDetails)
+                .ToList();
+            var mergedAccount = new MergedAccountProviderDetailViewModel(mergedInbox, holdingAccounts)
+            {
+                ProviderDetail = holdingAccounts.FirstOrDefault()?.ProviderDetail
+            };
+
+            accountItems.Add(mergedAccount);
+        }
+
+        return accountItems;
+    }
+
+    private AccountProviderDetailViewModel CreateAccountProviderDetails(MailAccount account)
+    {
+        var provider = _providerCatalog.GetProviderDetail(account.ProviderType);
+        return new AccountProviderDetailViewModel(provider, account);
+    }
+
+    partial void OnSelectedLanguageChanged(AppLanguageModel value)
+    {
+        if (_isInitializingSettings || value == null)
+        {
+            return;
+        }
+
+        _ = ApplyLanguageAsync(value);
+    }
+
+    partial void OnSelectedElementThemeChanged(ElementThemeContainer value)
+    {
+        if (_isInitializingSettings || value == null)
+        {
+            return;
+        }
+
+        _newThemeService.RootTheme = value.NativeTheme;
+    }
+
+    partial void OnSelectedAppColorChanged(AppColorViewModel value)
+    {
+        if (_isInitializingSettings || _isAppearanceSelectionPaused || value == null)
+        {
+            return;
+        }
+
+        _isAppearanceSelectionPaused = true;
+        UseAccentColor = value.IsAccentColor;
+        _isAppearanceSelectionPaused = false;
+
+        _newThemeService.AccentColor = value.Hex;
+    }
+
+    partial void OnUseAccentColorChanged(bool value)
+    {
+        if (_isInitializingSettings || _isAppearanceSelectionPaused || Colors.Count == 0)
+        {
+            return;
+        }
+
+        var accentColor = Colors.LastOrDefault(color => color.IsAccentColor);
+        var fallbackColor = Colors.FirstOrDefault(color => !color.IsAccentColor) ?? Colors.FirstOrDefault();
+        var targetColor = value ? accentColor : SelectedAppColor?.IsAccentColor == true ? fallbackColor : SelectedAppColor;
+
+        if (targetColor == null || ReferenceEquals(targetColor, SelectedAppColor))
+        {
+            return;
+        }
+
+        _isAppearanceSelectionPaused = true;
+        SelectedAppColor = targetColor;
+        _isAppearanceSelectionPaused = false;
+
+        _newThemeService.AccentColor = targetColor.Hex;
+    }
+
+    private async Task ApplyLanguageAsync(AppLanguageModel language)
+    {
+        await _translationService.InitializeLanguageAsync(language.Language);
+    }
+
+    [RelayCommand]
+    public void NavigateSubDetail(object type)
+    {
+        if (type is s00proPage pageType)
+        {
+            if (pageType == s00proPage.SignatureAndEncryptionPage && !PlatformCapabilities.Smime)
+                return;
+
+            var pageInfo = SettingsNavigationInfoProvider.GetInfo(pageType, AccountSummaryText);
+            Messenger.Send(new BreadcrumbNavigationRequested(pageInfo.Title, pageType));
+        }
+    }
+
+    [RelayCommand]
+    private async Task NavigateExternalAsync(object target)
+    {
+        if (target is not string stringTarget || string.IsNullOrWhiteSpace(stringTarget))
+            return;
+
+        (await _externalLauncher.LaunchUriAsync(new Uri(stringTarget))).ThrowIfNotSucceeded();
+    }
+}

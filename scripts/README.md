@@ -6,20 +6,20 @@ See the [Windows](../docs/harness/development-windows.md), [macOS](../docs/harne
 
 | Category | Script | Platform | Shell | Purpose |
 | --- | --- | --- | --- | --- |
-| Development | `development/windows/start-wino.ps1` | Windows | PowerShell 7.2+ | Check build inputs and output, then build if needed and launch the packaged Debug app locally or in Windows Sandbox with the host's fixed-version WebView2 runtime and the lab accounts seeded before Wino starts |
+| Development | `development/windows/start-s00pro.ps1` | Windows | PowerShell 7.2+ | Check build inputs and output, then build if needed and launch the packaged Debug app locally or in Windows Sandbox with the host's fixed-version WebView2 runtime and the lab accounts seeded before s00pro starts |
 | Development | `development/windows/generate-debug-artwork.py` | Windows | Python 3 with Pillow | Regenerate the plum (#6D214F) Debug package artwork in `development/windows/DebugAssets` from the stable branding files |
 | Release | `release/windows/build-releases.ps1` | Windows | PowerShell 7 | Optionally translate resources, then build and package Store, Beta, and sideload releases |
-| Release | `release/windows/publish-releases.ps1` | Windows | PowerShell 7 | Publish Beta and sideload releases to download.winomail.app |
+| Release | `release/windows/publish-releases.ps1` | Windows | PowerShell 7 | Publish Beta and sideload releases to download.s00promail.app |
 | Release | `release/windows/upload-sentry-symbols.ps1` | Windows | PowerShell 7 | Upload symbols for a selected release |
 | Release | `release/macos/build-macos-release.sh` | macOS | Bash | Optionally translate resources, then build the signed, notarized macOS DMG |
-| Release | `release/macos/publish-macos-release.sh` | macOS | Bash | Publish a built DMG and its Sparkle appcast to download.winomail.app |
+| Release | `release/macos/publish-macos-release.sh` | macOS | Bash | Publish a built DMG and its Sparkle appcast to download.s00promail.app |
 | Release | `release/macos/build-macos-appstore.sh` | macOS | Bash | Optionally translate resources, then build, validate, and optionally upload the Mac App Store package |
 | Release | `release/release.ps1` | Both | PowerShell 7 | Bump the version, draft release notes with Claude Code, mark issues, and publish the GitHub release |
 | Release | `release/whats-new/validate.ps1` | Both | PowerShell 7 | Validate What's New notes and illustration references |
 | Lab | `lab/windows/lab.ps1` | Windows | PowerShell 7 | Check the remote mail lab, fetch its account manifest, install the lab accounts into the Debug app, and open a tunnel to its loopback ports |
 | Maintenance | `maintenance/windows/format-xaml.ps1` | Windows | PowerShell 7 | Format WinUI XAML or check formatting with the pinned XAML Styler |
 | Maintenance | `maintenance/windows/audit-xaml-accessibility.ps1` | Windows | PowerShell | Report XAML controls without accessible labels |
-| Maintenance | `maintenance/windows/audit-xaml-icons.ps1` | Windows | PowerShell | Check use of the Wino icon system in WinUI code |
+| Maintenance | `maintenance/windows/audit-xaml-icons.ps1` | Windows | PowerShell | Check use of the s00pro icon system in WinUI code |
 | Maintenance | `maintenance/windows/build-notification-icons.ps1` | Windows | PowerShell | Render toast button icons with theme, contrast, and scale variants; `-AttributionLogos` adds missing app logo target sizes to the app and the beta artwork |
 | Maintenance | `maintenance/macos/setup-macos-debugger.sh` | macOS (Apple Silicon) | Bash | Prepare the matching VS Code C# debugger and pinned Microsoft diagnostic shim for sandboxed Mac F5 |
 | Maintenance | `maintenance/macos/collect-gcdump.sh` | macOS | Bash | Collect a .NET GC heap graph from the running sandboxed Debug app through a proxied diagnostics socket |
@@ -27,10 +27,10 @@ See the [Windows](../docs/harness/development-windows.md), [macOS](../docs/harne
 | Localization | `localization/validate_resources.py` | Both | Python 3.10+ | Audit or repair translations |
 
 `release/windows/profiles` contains release channel configuration.
-`release/windows/Wino.Release.targets` exports the release payload used by the Windows release script.
-`release/windows/WinoPackageProfile.ps1` applies a release profile to the package manifest for sideload packages and Debug builds.
+`release/windows/s00pro.Release.targets` exports the release payload used by the Windows release script.
+`release/windows/s00proPackageProfile.ps1` applies a release profile to the package manifest for sideload packages and Debug builds.
 `release/Assets/Beta` contains the Windows beta artwork.
-The root `Directory.Build.targets` retains shared compiler and Native AOT rules; `build/Wino.Windows.targets` holds the Windows-only packaging rules.
+The root `Directory.Build.targets` retains shared compiler and Native AOT rules; `build/s00pro.Windows.targets` holds the Windows-only packaging rules.
 
 Native-only scripts check the host first and stop on the wrong platform.
 
@@ -50,4 +50,4 @@ bash scripts/maintenance/macos/setup-macos-debugger.sh
 ```
 
 See the [release guide](../docs/releases.md), [lab guide](../tools/lab/README.md), and [script environment](../docs/local-script-environment.md).
-The lab generator builds its helper project. Only the explicit `install-app` command builds, deploys, and launches the Wino app; nothing automates its UI.
+The lab generator builds its helper project. Only the explicit `install-app` command builds, deploys, and launches the s00pro app; nothing automates its UI.

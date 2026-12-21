@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/Android/">
+    <Project Path="src/s00pro.Mail.Android/s00pro.Mail.Android.csproj" />
+    <Project Path="src/s00pro.Platform.Android/s00pro.Platform.Android.csproj" />
+    <Project Path="controls/s00pro.Presentation.Android/s00pro.Presentation.Android.csproj" />
+    <Project Path="controls/s00pro.Mail.Controls.Android/s00pro.Mail.Controls.Android.csproj" />
+    <Project Path="controls/s00pro.Editor.Android/s00pro.Editor.Android.csproj" />
+  </Folder>
+  <Folder Name="/Shared/">
+    <Project Path="src/s00pro.Core.Domain/s00pro.Core.Domain.csproj" />
+    <Project Path="src/s00pro.Core/s00pro.Core.csproj" />
+    <Project Path="src/s00pro.Core.ML/s00pro.Core.ML.csproj" />
+    <Project Path="src/s00pro.Services/s00pro.Services.csproj" />
+    <Project Path="src/s00pro.Authentication/s00pro.Authentication.csproj" />
+    <Project Path="src/s00pro.Messages/s00pro.Messaging.csproj" />
+    <Project Path="src/s00pro.Mail.ViewModels/s00pro.Mail.ViewModels.csproj" />
+    <Project Path="src/s00pro.SourceGenerators/s00pro.SourceGenerators.csproj" />
+    <Project Path="controls/s00pro.Presentation.Core/s00pro.Presentation.Core.csproj" />
+    <Project Path="controls/s00pro.Mail.Controls.Core/s00pro.Mail.Controls.Core.csproj" />
+    <Project Path="controls/s00pro.Editor.Core/s00pro.Editor.Core.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<!--
+	  The desktop relay socket: a SignalR WebSocket to s00proRelay's /v1/socket that delivers mailbox events while the
+	  Windows or macOS app runs. Shared by both desktop heads; mobile keeps APNs and FCM. See README.md.
+	-->
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>s00pro.PushRelay.Socket</RootNamespace>
+		<Platforms>x64</Platforms>
+		<ProduceReferenceAssembly>true</ProduceReferenceAssembly>
+		<IsTrimmable>true</IsTrimmable>
+		<EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+		<TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.SignalR.Client" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+		<PackageReference Include="Serilog" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\s00pro.Core.Domain\s00pro.Core.Domain.csproj" />
+	</ItemGroup>
+</Project>

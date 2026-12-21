@@ -1,6 +1,6 @@
-# Wino icons
+# s00pro icons
 
-Every icon in the app comes from the WinoIcons fonts. This folder is their source of truth.
+Every icon in the app comes from the s00proIcons fonts. This folder is their source of truth.
 
 ## Add an icon
 
@@ -47,18 +47,18 @@ Run the commands below with `icons\.venv\Scripts\python`, or activate the enviro
    python icons/tools/build_fonts.py
    ```
 
-3. Build the app. `WinoIconGlyph.MyIcon` and `WinoIconCodes.MyIcon` are generated automatically.
+3. Build the app. `s00proIconGlyph.MyIcon` and `s00proIconCodes.MyIcon` are generated automatically.
 
 4. Use the icon:
 
    ```xml
    <!-- App -->
-   <coreControls:WinoFontIcon Icon="MyIcon" />
+   <coreControls:s00proFontIcon Icon="MyIcon" />
    <!-- Controls library template (codepoint from manifest.json) -->
-   <accountIcon:WinoFontIcon Glyph="&#xEEA6;" />
+   <accountIcon:s00proFontIcon Glyph="&#xEEA6;" />
    ```
 
-   In controls-library C#, use `WinoIconCodes.MyIcon`.
+   In controls-library C#, use `s00proIconCodes.MyIcon`.
 
 5. Map the icon in every set: add it to `icons/sets.json` (see [Icon sets](#icon-sets)), then run `import_icon_sets.py` and `build_fonts.py` again.
 
@@ -66,7 +66,7 @@ Run the commands below with `icons\.venv\Scripts\python`, or activate the enviro
 
    - the new SVG files in `icons/svg`
    - `icons/manifest.json`, `icons/sets.json` and `icons/sets/`
-   - every regenerated font in `src/Wino.Mail.WinUI/Assets`, `icons/fonts` and `controls/Wino.Mail.Controls.WinUI/Assets/WinoIcons.ttf`
+   - every regenerated font in `src/s00pro.Mail.WinUI/Assets`, `icons/fonts` and `controls/s00pro.Mail.Controls.WinUI/Assets/s00proIcons.ttf`
 
 ### Do not
 
@@ -96,19 +96,19 @@ Open the preview to see every glyph in all three fonts on light and dark backgro
 
 ### Controls library templates
 
-Inside a `ControlTemplate` in a style dictionary, the implicit `WinoFontIcon` style is not applied. Set `FontFamily="{ThemeResource WinoIconFontFamily}"` on the icon, or it falls back to Segoe Fluent Icons and shows whatever Segoe has at that codepoint. `audit-xaml-icons.ps1` checks this. Data templates are not affected.
+Inside a `ControlTemplate` in a style dictionary, the implicit `s00proFontIcon` style is not applied. Set `FontFamily="{ThemeResource s00proIconFontFamily}"` on the icon, or it falls back to Segoe Fluent Icons and shows whatever Segoe has at that codepoint. `audit-xaml-icons.ps1` checks this. Data templates are not affected.
 
 ## Icon sets
 
-Each platform draws every Wino icon in its own design language with one fixed set. Users cannot switch sets; the monochrome or colorful icon style is the only icon preference. Every set keeps the manifest's codepoints and has its own three fonts.
+Each platform draws every s00pro icon in its own design language with one fixed set. Users cannot switch sets; the monochrome or colorful icon style is the only icon preference. Every set keeps the manifest's codepoints and has its own three fonts.
 
 | Set | Source | Platform | Fonts |
 | --- | --- | --- | --- |
-| Classic | `manifest.json` and `svg/` | Windows | `src/Wino.Mail.WinUI/Assets/WinoIcons*.ttf` |
+| Classic | `manifest.json` and `svg/` | Windows | `src/s00pro.Mail.WinUI/Assets/s00proIcons*.ttf` |
 | Framework7 | Framework7 Icons, SF Symbols style (MIT) | macOS, iOS | `icons/fonts/WinoIconsFramework7*.ttf` |
 | MaterialRounded | Material Symbols Rounded, weight 400 (Apache 2.0) | Android | `icons/fonts/WinoIconsMaterialRounded*.ttf` |
 
-`sets.json` maps every icon except the brand marks to a glyph name in each library and pins each package by version and integrity hash. Brand marks keep their `manifest.json` artwork in every set. The Mac, iOS and Android projects bundle their set under the Classic file names (`Fonts/WinoIcons.ttf`, `Fonts/WinoIconsColor-Light.ttf`, `Fonts/WinoIconsColor-Dark.ttf`), so their `WinoIcons` code does not know which set it draws.
+`sets.json` maps every icon except the brand marks to a glyph name in each library and pins each package by version and integrity hash. Brand marks keep their `manifest.json` artwork in every set. The Mac, iOS and Android projects bundle their set under the Classic file names (`Fonts/s00proIcons.ttf`, `Fonts/s00proIconsColor-Light.ttf`, `Fonts/s00proIconsColor-Dark.ttf`), so their `s00proIcons` code does not know which set it draws.
 
 To change a mapping, edit `sets.json`, then import and build:
 
@@ -122,7 +122,7 @@ A new icon added with `add_svg_icon.py` or `add_fluent_icon.py` also needs an en
 ## Rules
 
 - Never change a codepoint once it has shipped. Add a new glyph instead.
-- Name icons after what they show (`Alert`) or what they mean in Wino (`SpecialFolderJunk`). Do not name them after Segoe codepoints.
+- Name icons after what they show (`Alert`) or what they mean in s00pro (`SpecialFolderJunk`). Do not name them after Segoe codepoints.
 - Palette colors live in `manifest.json` under `palettes.light` and `palettes.dark`. Dark colors are lighter and more opaque so the tint does not turn muddy on dark backgrounds.
 
 ## Checks
@@ -145,13 +145,13 @@ icons/
   tools/          scripts that edit the manifest and sets and build the fonts
 ```
 
-The build writes the three Classic fonts into `src/Wino.Mail.WinUI/Assets` and the three fonts of every other set into `icons/fonts` (see [Icon sets](#icon-sets)). It also writes the Classic monochrome font into `controls/Wino.Mail.Controls.WinUI/Assets`, because the reusable controls library packages its own copy.
+The build writes the three Classic fonts into `src/s00pro.Mail.WinUI/Assets` and the three fonts of every other set into `icons/fonts` (see [Icon sets](#icon-sets)). It also writes the Classic monochrome font into `controls/s00pro.Mail.Controls.WinUI/Assets`, because the reusable controls library packages its own copy.
 
 | Font (Classic / `icons/fonts`) | Used when |
 | --- | --- |
-| `WinoIcons.ttf` / `WinoIcons<Set>.ttf` | Monochrome icon style, High Contrast, and every `WinoFontIconSource` |
-| `WinoIconsColor-Light.ttf` / `WinoIcons<Set>Color-Light.ttf` | Colorful icon style, light theme |
-| `WinoIconsColor-Dark.ttf` / `WinoIcons<Set>Color-Dark.ttf` | Colorful icon style, dark theme |
+| `s00proIcons.ttf` / `s00proIcons<Set>.ttf` | Monochrome icon style, High Contrast, and every `s00proFontIconSource` |
+| `s00proIconsColor-Light.ttf` / `s00proIcons<Set>Color-Light.ttf` | Colorful icon style, light theme |
+| `s00proIconsColor-Dark.ttf` / `s00proIcons<Set>Color-Dark.ttf` | Colorful icon style, dark theme |
 
 The color fonts use COLR v0. Each glyph with an accent has two layers:
 
@@ -160,10 +160,10 @@ The color fonts use COLR v0. Each glyph with an accent has two layers:
 
 Glyphs without an accent look the same in all three fonts. Brand logos with a fixed `color` or fixed-color `layers` (Google, Microsoft) are COLR glyphs in all three fonts, including the monochrome one.
 
-`src/Wino.SourceGenerators/Icons/WinoIconGenerator.cs` generates code from `manifest.json`:
+`src/s00pro.SourceGenerators/Icons/s00proIconGenerator.cs` generates code from `manifest.json`:
 
-- **`WinoIconGlyph` and `WinoIconGlyphs.GetGlyph`** go into `Wino.Core.Domain`. App XAML uses `Icon="Name"`.
-- **`WinoIconCodes`** goes into `Wino.Mail.Controls`, as string constants per icon. The controls library cannot reference Domain; it opts in with the `WinoIconCodesNamespace` MSBuild property.
+- **`s00proIconGlyph` and `s00proIconGlyphs.GetGlyph`** go into `s00pro.Core.Domain`. App XAML uses `Icon="Name"`.
+- **`s00proIconCodes`** goes into `s00pro.Mail.Controls`, as string constants per icon. The controls library cannot reference Domain; it opts in with the `s00proIconCodesNamespace` MSBuild property.
 
 Every SVG in `icons/svg` is in em space: `viewBox="0 0 1024 1024"`, y pointing down. The add scripts convert to this space. New glyphs get the next free codepoint. If a name is currently an alias of another icon, the alias is split into its own glyph.
 

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The single activity: the theme wallpaper behind everything, and the fragment host. Fragments draw their own s00pro
+     zones and apply the system bar insets themselves (edge to edge). The coordinator anchors snackbars. -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/s00pro_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/s00pro_backdrop">
+
+  <ImageView
+      android:id="@+id/s00pro_backdrop"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:importantForAccessibility="no"
+      android:scaleType="centerCrop" />
+
+  <androidx.fragment.app.FragmentContainerView
+      android:id="@+id/s00pro_main_content"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

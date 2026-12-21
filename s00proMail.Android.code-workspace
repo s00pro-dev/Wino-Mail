@@ -1,0 +1,70 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "dotnet.defaultSolution": "s00proMail.Android.slnx"
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Build s00pro Mail (Android, Debug)",
+        "type": "process",
+        "command": "dotnet",
+        "args": [
+          "build",
+          "${workspaceFolder}/src/s00pro.Mail.Android/s00pro.Mail.Android.csproj",
+          "-c",
+          "Debug",
+          "-p:s00proTargetPlatform=Android"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "problemMatcher": "$msCompile"
+      },
+      {
+        "label": "Install and run s00pro Mail (Android emulator)",
+        "type": "process",
+        "command": "dotnet",
+        "args": [
+          "build",
+          "${workspaceFolder}/src/s00pro.Mail.Android/s00pro.Mail.Android.csproj",
+          "-c",
+          "Debug",
+          "-p:s00proTargetPlatform=Android",
+          "-t:Run"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "group": "build",
+        "problemMatcher": "$msCompile"
+      },
+      {
+        "label": "Build s00pro Mail Android solution",
+        "type": "process",
+        "command": "dotnet",
+        "args": [
+          "build",
+          "${workspaceFolder}/s00proMail.Android.slnx",
+          "-c",
+          "Debug",
+          "-p:s00proTargetPlatform=Android"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "group": "build",
+        "problemMatcher": "$msCompile"
+      }
+    ]
+  }
+}

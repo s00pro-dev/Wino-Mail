@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tokens of the General and Mail Settings pages (About, unread badges, storage, email templates). Light colours here;
+     values-night/s00pro_tokens_mail.xml has the dark pair. -->
+<resources>
+  <!-- Component sizes. -->
+  <dimen name="s00pro_mail_about_icon">56dp</dimen>
+  <dimen name="s00pro_mail_account_icon">28dp</dimen>
+  <dimen name="s00pro_mail_template_editor_min_height">270dp</dimen>
+  <dimen name="s00pro_mail_badge_check_column">56dp</dimen>
+
+  <!-- Unread badge illustrations (fixed size: they do not follow the font scale). -->
+  <dimen name="s00pro_mail_badge_illustration_width">84dp</dimen>
+  <dimen name="s00pro_mail_badge_illustration_height">34dp</dimen>
+  <dimen name="s00pro_mail_badge_illustration_icon">26dp</dimen>
+  <dimen name="s00pro_mail_badge_illustration_dot">10dp</dimen>
+  <dimen name="s00pro_mail_badge_illustration_badge_offset">42dp</dimen>
+  <dimen name="s00pro_mail_badge_pill_height">14dp</dimen>
+  <dimen name="s00pro_mail_badge_pill_radius">7dp</dimen>
+  <dimen name="s00pro_mail_badge_text">9dp</dimen>
+
+  <color name="s00pro_mail_illustration_fill">#FFFFFFFF</color>
+  <color name="s00pro_mail_illustration_stroke">#14000000</color>
+  <color name="s00pro_mail_illustration_pill">#14000000</color>
+
+  <!-- Illustration text: primary, secondary and the medium count pill. -->
+  <style name="TextAppearance.s00proKit.Mail.Illustration" parent="TextAppearance.s00proKit.Body">
+    <item name="android:textSize">@dimen/s00pro_mail_badge_text</item>
+  </style>
+  <style name="TextAppearance.s00proKit.Mail.IllustrationSecondary" parent="TextAppearance.s00proKit.Mail.Illustration">
+    <item name="android:textColor">@color/s00pro_text_secondary</item>
+  </style>
+  <style name="TextAppearance.s00proKit.Mail.IllustrationPill" parent="TextAppearance.s00proKit.Mail.Illustration">
+    <item name="android:fontFamily">sans-serif-medium</item>
+  </style>
+</resources>

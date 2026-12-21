@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>s00pro.Core</RootNamespace>
+		<Platforms>x64</Platforms>
+		<AccelerateBuildsInVisualStudio>true</AccelerateBuildsInVisualStudio>
+		<ProduceReferenceAssembly>true</ProduceReferenceAssembly>
+		<IsTrimmable>true</IsTrimmable>
+		<EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+		<TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+	</PropertyGroup>
+	
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Diagnostics" />
+		<PackageReference Include="CommunityToolkit.Mvvm" />
+		<PackageReference Include="HtmlAgilityPack" />
+		<PackageReference Include="HtmlKit" />
+		<PackageReference Include="MailKit" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+		<PackageReference Include="Microsoft.Graph.Core" />
+		<PackageReference Include="Microsoft.Identity.Client" />
+		<!-- WAM broker: Windows only. s00pro.Platform.Windows owns the only usage (WindowsOutlookAuthenticationHost). -->
+		<PackageReference Include="Microsoft.Identity.Client.Broker" Condition="'$(s00proTargetPlatform)' == 'Windows'" />
+		<PackageReference Include="Microsoft.Identity.Client.Extensions.Msal" />
+		<PackageReference Include="MimeKit" />
+		<PackageReference Include="morelinq" />
+		<PackageReference Include="Nito.AsyncEx.Tasks" />
+		<PackageReference Include="NodaTime" />
+		<PackageReference Include="SkiaSharp" />
+	</ItemGroup>
+	
+	<ItemGroup>
+		<ProjectReference Include="..\s00pro.Core.Domain\s00pro.Core.Domain.csproj" />
+		<ProjectReference Include="..\s00pro.Messages\s00pro.Messaging.csproj" />
+		<ProjectReference Include="..\s00pro.Services\s00pro.Services.csproj" />
+	</ItemGroup>
+	
+	<ItemGroup>
+	  <Folder Include="Domain\Models\Errors\" />
+	</ItemGroup>
+</Project>

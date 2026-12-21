@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Connects this machine to the remote Wino mail lab: checks its endpoints, fetches the account manifest,
+Connects this machine to the remote s00pro mail lab: checks its endpoints, fetches the account manifest,
 installs the lab accounts into the Debug app, and opens the tunnel the synchronization lab tool uses.
 .EXAMPLE
 .\scripts\lab\windows\lab.ps1 status
@@ -24,11 +24,11 @@ param(
 $ErrorActionPreference = 'Stop'
 $labRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../../tools/lab'))
 $repositoryRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
-$stateRoot = if ($env:WINO_LAB_STATE) { $env:WINO_LAB_STATE } else { Join-Path $HOME ".wino-lab" }
+$stateRoot = if ($env:s00pro_LAB_STATE) { $env:s00pro_LAB_STATE } else { Join-Path $HOME ".s00pro-lab" }
 $manifestPath = Join-Path $stateRoot 'fixtures.json'
 $generatedRoot = Join-Path $stateRoot "generated"
-$labHost = if ($env:WINO_LAB_HOST) { $env:WINO_LAB_HOST } else { 'lab.winomail.app' }
-$sshHost = if ($env:WINO_LAB_SSH_HOST) { $env:WINO_LAB_SSH_HOST } else { 'wino-lab' }
+$labHost = if ($env:s00pro_LAB_HOST) { $env:s00pro_LAB_HOST } else { 'lab.s00promail.app' }
+$sshHost = if ($env:s00pro_LAB_SSH_HOST) { $env:s00pro_LAB_SSH_HOST } else { 's00pro-lab' }
 $servers = @('dovecot', 'condstore', 'stalwart', 'greenmail', 'james')
 # The lab's plaintext loopback ports, forwarded one to one by `tunnel`.
 $tunnelPorts = @(1143, 1587, 4025, 2143, 2587, 3143, 3587, 8803, 4143, 5143, 5587, 8800, 8802, 8804, 8805,
@@ -49,14 +49,14 @@ function Show-Status {
         foreach ($port in $ports) { Write-Output "${name}:$port reachable=$(Test-Endpoint -HostName $name -Port $port)" }
     }
     Write-Output "Manifest: $manifestPath (exists=$(Test-Path -LiteralPath $manifestPath))"
-    Write-Output "Generated database: $generatedRoot (exists=$(Test-Path -LiteralPath (Join-Path $generatedRoot 'Wino210.db')))"
+    Write-Output "Generated database: $generatedRoot (exists=$(Test-Path -LiteralPath (Join-Path $generatedRoot 's00pro210.db')))"
 }
 
 function Get-Manifest {
     # The manifest carries the lab password, so it is kept outside the repository and is never printed.
     if (!(Get-Command ssh -ErrorAction SilentlyContinue)) { throw 'OpenSSH client (ssh) is required to fetch the manifest.' }
-    $json = & ssh $sshHost 'wino-lab/lab.sh manifest'
-    if ($LASTEXITCODE -ne 0 -or !$json) { throw "Could not read the manifest from '$sshHost'. Check the SSH alias (WINO_LAB_SSH_HOST) and that the lab is up." }
+    $json = & ssh $sshHost 's00pro-lab/lab.sh manifest'
+    if ($LASTEXITCODE -ne 0 -or !$json) { throw "Could not read the manifest from '$sshHost'. Check the SSH alias (s00pro_LAB_SSH_HOST) and that the lab is up." }
     $parsed = ($json -join "`n") | ConvertFrom-Json
     if (!$parsed.accounts -or !$parsed.password) { throw 'The lab returned a manifest without accounts or password.' }
     New-Item -ItemType Directory -Path $stateRoot -Force | Out-Null
@@ -81,21 +81,21 @@ function New-Database {
 function Install-App {
     # The only command that touches application data: it replaces the registered Debug package's database with
     # the generated one after moving the old one to app-backups.
-    $package = @(Get-AppxPackage | Where-Object { $_.IsDevelopmentMode -and $_.Name -match 'WinoMail' }) | Select-Object -First 1
-    if (!$package) { throw 'No Wino development package is registered. Start the Debug app once (F5), close it, and retry.' }
-    if (Get-Process -Name 'Wino.Mail.WinUI' -ErrorAction SilentlyContinue) { throw 'Wino is running. Close it and retry; its data is not replaced while it runs.' }
+    $package = @(Get-AppxPackage | Where-Object { $_.IsDevelopmentMode -and $_.Name -match 's00proMail' }) | Select-Object -First 1
+    if (!$package) { throw 'No s00pro development package is registered. Start the Debug app once (F5), close it, and retry.' }
+    if (Get-Process -Name 's00pro.Mail.WinUI' -ErrorAction SilentlyContinue) { throw 's00pro is running. Close it and retry; its data is not replaced while it runs.' }
     New-Database
     $localState = Join-Path $env:LOCALAPPDATA "Packages/$($package.PackageFamilyName)/LocalState"
     New-Item -ItemType Directory -Path $localState -Force | Out-Null
 
     $backupRoot = Join-Path $stateRoot "app-backups/$(Get-Date -Format 'yyyyMMdd-HHmmss')"
-    $existing = @(Get-ChildItem -LiteralPath $localState -Force | Where-Object { $_.Name -like 'Wino2*.db*' -or $_.Name -in @('credentials', 'secure') })
+    $existing = @(Get-ChildItem -LiteralPath $localState -Force | Where-Object { $_.Name -like 's00pro2*.db*' -or $_.Name -in @('credentials', 'secure') })
     if ($existing.Count) {
         New-Item -ItemType Directory -Path $backupRoot -Force | Out-Null
         foreach ($item in $existing) { Move-Item -LiteralPath $item.FullName -Destination $backupRoot -Force }
         Write-Output "Previous application data moved to $backupRoot"
     }
-    Copy-Item -LiteralPath (Join-Path $generatedRoot 'Wino210.db') -Destination $localState -Force
+    Copy-Item -LiteralPath (Join-Path $generatedRoot 's00pro210.db') -Destination $localState -Force
     # The generated folder mirrors LocalState: secure\ (secure item store) or, with -LegacyPlaintext, credentials\dav.
     foreach ($credentialFolder in @('secure', 'credentials')) {
         $source = Join-Path $generatedRoot $credentialFolder
@@ -103,7 +103,7 @@ function Install-App {
     }
 
     Start-Process explorer.exe "shell:AppsFolder\$($package.PackageFamilyName)!App"
-    Write-Output "Wino ($($package.Name)) launched with the lab accounts."
+    Write-Output "s00pro ($($package.Name)) launched with the lab accounts."
 }
 
 function Start-Tunnel {
@@ -117,7 +117,7 @@ function Start-Tunnel {
 
 function Show-Help {
     @"
-Wino mail lab client (PowerShell 7+)
+s00pro mail lab client (PowerShell 7+)
 The lab itself runs on a remote Linux host and is not part of this repository. This script only connects
 this machine to it. See tools/lab/README.md.
 
@@ -125,19 +125,19 @@ this machine to it. See tools/lab/README.md.
 
 status         Reachability of the lab's public endpoints and the state of local artifacts.
 manifest       Fetch the account manifest (accounts, endpoints, password) from the lab host over SSH
-               into ~/.wino-lab/fixtures.json, outside the repository.
-generate-db    Generate Wino210.db and the credentials (secure item store) for the lab accounts from the manifest.
+               into ~/.s00pro-lab/fixtures.json, outside the repository.
+generate-db    Generate s00pro210.db and the credentials (secure item store) for the lab accounts from the manifest.
                -LegacyPlaintext writes the old format (plaintext columns, credentials\dav) for upgrade tests.
 install-app    Replace the registered Debug package's database with the generated one (the old data is
-               moved to ~/.wino-lab/app-backups) and launch Wino. Wino must be closed. Accepts -LegacyPlaintext.
+               moved to ~/.s00pro-lab/app-backups) and launch s00pro. s00pro must be closed. Accepts -LegacyPlaintext.
 tunnel         Forward the lab's plaintext loopback ports to 127.0.0.1 (unauthenticated hub port,
                certificate test endpoints).
 help           This help.
 
 Settings (environment):
-  WINO_LAB_HOST      public DNS suffix of the lab (default lab.winomail.app)
-  WINO_LAB_SSH_HOST  SSH host or alias of the lab machine (default wino-lab); needed by manifest and tunnel
-  WINO_LAB_STATE     folder for the manifest and generated data (default ~/.wino-lab)
+  s00pro_LAB_HOST      public DNS suffix of the lab (default lab.s00promail.app)
+  s00pro_LAB_SSH_HOST  SSH host or alias of the lab machine (default s00pro-lab); needed by manifest and tunnel
+  s00pro_LAB_STATE     folder for the manifest and generated data (default ~/.s00pro-lab)
 
 Public endpoints, TLS: IMAP 993, SMTP 465, CalDAV/CardDAV 443 on <server>.$labHost
   dovecot (QRESYNC), condstore (CONDSTORE only), stalwart (IMAP4rev2), greenmail (UID only, IMAP and DAV only), james

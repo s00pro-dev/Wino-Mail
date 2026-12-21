@@ -1,7 +1,7 @@
 # Third-party icon notices
 
-The WinoIcons fonts other than Classic are built from these packages (pinned in `sets.json`). Their outlines are
-redrawn onto the WinoIcons grid; brand marks in every font are the Classic artwork.
+The s00proIcons fonts other than Classic are built from these packages (pinned in `sets.json`). Their outlines are
+redrawn onto the s00proIcons grid; brand marks in every font are the Classic artwork.
 
 | Set | Package | Version | License |
 | --- | --- | --- | --- |

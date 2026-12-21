@@ -1,0 +1,48 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:s00pro.Mail.WinUI.Controls">
+
+    <!--  Indicator glyphs share one square box so they line up when placed side by side.  -->
+    <!--  The implicit s00proFontIcon style does not reach these templates, so each icon sets the font explicitly.  -->
+
+    <!--  Flagged  -->
+    <DataTemplate x:Key="FlaggedSymbolControlTemplate">
+        <Viewbox
+            Width="14"
+            Height="14"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
+            <controls:s00proFontIcon
+                FontFamily="{ThemeResource s00proIconFontFamily}"
+                Foreground="{ThemeResource FlaggedBrush}"
+                Icon="Flag" />
+        </Viewbox>
+    </DataTemplate>
+
+    <!--  Attachments  -->
+    <DataTemplate x:Key="AttachmentSymbolControlTemplate">
+        <Viewbox
+            x:Name="AttachmentSymbol"
+            Width="14"
+            Height="14"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
+            <controls:s00proFontIcon
+                FontFamily="{ThemeResource s00proIconFontFamily}"
+                Foreground="{ThemeResource AttachmentBrush}"
+                Icon="Attachment" />
+        </Viewbox>
+    </DataTemplate>
+
+    <!--  Calendar invitation  -->
+    <DataTemplate x:Key="CalendarInvitationSymbolControlTemplate">
+        <Viewbox
+            Width="14"
+            Height="14"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
+            <controls:s00proFontIcon FontFamily="{ThemeResource s00proIconFontFamily}" Icon="Calendar" />
+        </Viewbox>
+    </DataTemplate>
+</ResourceDictionary>

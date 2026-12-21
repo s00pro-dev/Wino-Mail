@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colour tokens of code-built Settings views and dialogs (dark). -->
+<resources>
+  <color name="s00pro_raised_fill">#0FFFFFFF</color>
+  <color name="s00pro_strong_stroke">#29FFFFFF</color>
+  <color name="s00pro_pill_fill">#24FFFFFF</color>
+  <color name="s00pro_toggle_wash">#1FFFFFFF</color>
+  <color name="s00pro_settings_list_fill">#FF1E1E23</color>
+  <color name="s00pro_settings_group_fill">#FF2A2A30</color>
+  <color name="s00pro_settings_group_stroke">#14FFFFFF</color>
+  <color name="s00pro_settings_row_divider">#12FFFFFF</color>
+  <color name="s00pro_settings_value">#FFC5C5C5</color>
+  <color name="s00pro_settings_chevron">#FF8E8E93</color>
+  <color name="s00pro_settings_destructive">#FFF2B8B5</color>
+</resources>

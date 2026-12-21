@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The contact editor (Windows ContactEditPage; canvas Material pass ContactEditor) as a Material 3 full-screen dialog:
+     the top app bar with Close, the title and the filled Save button, then in one s00pro zone the photo and name hero, the
+     Windows section switcher as chips (Contact information, Work, Address, Other, Notes), the error bar and the section's
+     outlined fields. The form is built in code from the shared ViewModel. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/contact_editor_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+  <com.google.android.material.appbar.MaterialToolbar
+      android:id="@+id/contact_editor_toolbar"
+      style="@style/Widget.s00proKit.TopAppBar">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/contact_editor_save"
+        style="@style/Widget.s00pro.People.SaveButton"
+        android:layout_gravity="end|center_vertical" />
+  </com.google.android.material.appbar.MaterialToolbar>
+
+  <com.s00promail.presentation.s00proZoneLayout
+      style="@style/Widget.s00pro.People.Zone"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/contact_editor_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+      <com.s00promail.presentation.s00proMaxWidthLayout
+          android:id="@+id/contact_editor_column"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:id="@+id/contact_editor_form"
+            style="@style/Widget.s00pro.People.CardContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:orientation="vertical" />
+      </com.s00promail.presentation.s00proMaxWidthLayout>
+    </androidx.core.widget.NestedScrollView>
+  </com.s00promail.presentation.s00proZoneLayout>
+</LinearLayout>

@@ -1,6 +1,6 @@
 """Add (or replace) an icon from Fluent UI System Icons.
 
-    python icons/tools/add_fluent_icon.py <fluent_name> <WinoName> [--accent <paletteKey>]
+    python icons/tools/add_fluent_icon.py <fluent_name> <s00proName> [--accent <paletteKey>]
                                           [--codepoint E0xx] [--alias Name ...] [--no-regular]
 
 <fluent_name> is the Fluent file stem without size/style, e.g. "mail_inbox" for
@@ -19,7 +19,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from wino_icons import ICONS_DIR, SVG_DIR, format_codepoint, load_manifest, parse_codepoint, save_manifest, union_path_data, write_em_svg
+from s00pro_icons import ICONS_DIR, SVG_DIR, format_codepoint, load_manifest, parse_codepoint, save_manifest, union_path_data, write_em_svg
 
 CACHE_DIR = ICONS_DIR / ".cache"
 

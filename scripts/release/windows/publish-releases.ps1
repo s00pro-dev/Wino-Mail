@@ -1,11 +1,11 @@
 #requires -Version 7.0
 <#
 .SYNOPSIS
-Publishes built Beta and Sideload releases to https://download.winomail.app.
+Publishes built Beta and Sideload releases to https://download.s00promail.app.
 .DESCRIPTION
 Lists the versions under the release output folder (see build-releases.ps1), shows which
 channels each version contains and which version each channel currently serves, and uploads
-the selected channels to the Cloudflare R2 bucket behind download.winomail.app.
+the selected channels to the Cloudflare R2 bucket behind download.s00promail.app.
 
 Bundles and dependency packages go to <bundle name>/<file> and overwrite any object already
 published under the same key. Each channel's .appinstaller feed is uploaded last, after every package it references
@@ -14,7 +14,7 @@ limit of the Cloudflare API and wrangler. See docs/releases.md.
 #>
 [CmdletBinding()]
 param(
-    [string]$ReleasesRoot = $(if ($env:WINO_RELEASES_ROOT) { $env:WINO_RELEASES_ROOT } else { 'D:\Wino Releases' }),
+    [string]$ReleasesRoot = $(if ($env:s00pro_RELEASES_ROOT) { $env:s00pro_RELEASES_ROOT } else { 'D:\s00pro Releases' }),
     [string]$Version,
     [ValidateSet('Beta', 'Sideload')][string[]]$Channels,
     [switch]$NonInteractive
@@ -23,9 +23,9 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$script:PublicBaseUri = 'https://download.winomail.app/'
-$script:Bucket = 'wino-downloads'
-$script:Feeds = [ordered]@{ Beta = 'WinoMailBetaIsolated.appinstaller'; Sideload = 'WinoMail.appinstaller' }
+$script:PublicBaseUri = 'https://download.s00promail.app/'
+$script:Bucket = 's00pro-downloads'
+$script:Feeds = [ordered]@{ Beta = 's00proMailBetaIsolated.appinstaller'; Sideload = 's00proMail.appinstaller' }
 $script:PartSize = 64MB
 $script:Http = [Net.Http.HttpClient]::new()
 $script:Http.Timeout = [TimeSpan]::FromMinutes(30)
@@ -44,14 +44,14 @@ function Read-PublishChoice {
 
 function Get-PublishCredentials {
     $values = @{}
-    foreach ($name in @('WINO_R2_ACCOUNT_ID', 'WINO_R2_ACCESS_KEY_ID', 'WINO_R2_SECRET_ACCESS_KEY')) {
+    foreach ($name in @('s00pro_R2_ACCOUNT_ID', 's00pro_R2_ACCESS_KEY_ID', 's00pro_R2_SECRET_ACCESS_KEY')) {
         $values[$name] = [Environment]::GetEnvironmentVariable($name)
         if ([string]::IsNullOrWhiteSpace($values[$name])) { throw "Set $name before publishing. See docs/local-script-environment.md." }
     }
     return [pscustomobject]@{
-        Endpoint = "https://$($values.WINO_R2_ACCOUNT_ID).r2.cloudflarestorage.com"
-        AccessKeyId = $values.WINO_R2_ACCESS_KEY_ID
-        SecretAccessKey = $values.WINO_R2_SECRET_ACCESS_KEY
+        Endpoint = "https://$($values.s00pro_R2_ACCOUNT_ID).r2.cloudflarestorage.com"
+        AccessKeyId = $values.s00pro_R2_ACCESS_KEY_ID
+        SecretAccessKey = $values.s00pro_R2_SECRET_ACCESS_KEY
     }
 }
 

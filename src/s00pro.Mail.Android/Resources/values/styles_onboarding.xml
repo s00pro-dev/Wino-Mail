@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding styles (canvas Material pass): Material 3 top app bar, outlined text fields, pill buttons and two-line
+     rows over the s00pro zone. Layouts reference only these, the s00pro text appearances and the Presentation.Android
+     tokens. -->
+<resources>
+  <style name="Widget.s00pro.Onboarding" parent="" />
+
+  <!-- 64 dp small top app bar over the wallpaper. -->
+  <style name="Widget.s00pro.Onboarding.TopBar" parent="Widget.Material3.Toolbar">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">@dimen/s00pro_top_bar_height</item>
+    <item name="android:background">@android:color/transparent</item>
+    <item name="titleTextAppearance">@style/TextAppearance.s00pro.TopBarTitle</item>
+    <item name="subtitleTextAppearance">@style/TextAppearance.s00pro.Caption</item>
+    <item name="android:theme">@style/ThemeOverlay.s00pro.TopBar</item>
+  </style>
+
+  <!-- Text actions in the top app bar (board ImapSetup "Advanced"): sentence case in the accent colour. -->
+  <style name="ThemeOverlay.s00pro.TopBar" parent="">
+    <item name="actionMenuTextAppearance">@style/TextAppearance.s00pro.TopBarAction</item>
+    <item name="actionMenuTextColor">@color/s00pro_accent_text</item>
+  </style>
+
+  <style name="TextAppearance.s00pro.TopBarAction" parent="TextAppearance.Material3.LabelLarge">
+    <item name="android:textAllCaps">false</item>
+    <item name="textAllCaps">false</item>
+    <item name="android:textSize">14sp</item>
+    <item name="android:fontFamily">sans-serif-medium</item>
+    <item name="fontFamily">sans-serif-medium</item>
+  </style>
+
+  <style name="Widget.s00pro.Onboarding.Zone">
+    <item name="android:layout_marginStart">@dimen/s00pro_zone_gutter</item>
+    <item name="android:layout_marginEnd">@dimen/s00pro_zone_gutter</item>
+    <item name="android:layout_marginBottom">@dimen/s00pro_zone_gutter</item>
+  </style>
+
+  <style name="Widget.s00pro.Onboarding.PrimaryButton" parent="Widget.s00pro.Button">
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:minHeight">@dimen/s00pro_pill_button_height</item>
+    <item name="cornerRadius">24dp</item>
+    <item name="android:textSize">14sp</item>
+  </style>
+
+  <style name="Widget.s00pro.Onboarding.PrimaryButton.Small">
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:minHeight">@dimen/s00pro_pill_button_height_small</item>
+    <item name="cornerRadius">20dp</item>
+    <item name="android:paddingStart">24dp</item>
+    <item name="android:paddingEnd">24dp</item>
+  </style>
+
+  <style name="Widget.s00pro.Onboarding.TextButton" parent="Widget.s00pro.Button.Text">
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:minHeight">@dimen/s00pro_pill_button_height</item>
+    <item name="android:textSize">14sp</item>
+  </style>
+
+  <style name="Widget.s00pro.Onboarding.TextButton.Small">
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:minHeight">@dimen/s00pro_pill_button_height_small</item>
+  </style>
+
+  <!-- Outlined text field (board ImapSetup). -->
+  <style name="Widget.s00pro.Onboarding.TextField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_marginTop">@dimen/onboarding_field_gap</item>
+    <item name="boxStrokeColor">@color/s00pro_accent</item>
+    <item name="hintTextColor">@color/s00pro_accent_text</item>
+  </style>
+
+  <style name="Widget.s00pro.Onboarding.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_marginTop">@dimen/onboarding_field_gap</item>
+    <item name="boxStrokeColor">@color/s00pro_accent</item>
+    <item name="hintTextColor">@color/s00pro_accent_text</item>
+  </style>
+
+  <style name="Widget.s00pro.Onboarding.Row">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:minHeight">@dimen/s00pro_list_row_two_line</item>
+    <item name="android:gravity">center_vertical</item>
+    <item name="android:orientation">horizontal</item>
+    <item name="android:paddingStart">@dimen/onboarding_content_padding</item>
+    <item name="android:paddingEnd">@dimen/onboarding_content_padding</item>
+    <item name="android:paddingTop">8dp</item>
+    <item name="android:paddingBottom">8dp</item>
+  </style>
+
+  <!-- The account setup success and failure bars, aligned with the page text. -->
+  <style name="Widget.s00pro.Onboarding.InfoBar">
+    <item name="android:layout_marginStart">@dimen/onboarding_page_padding</item>
+    <item name="android:layout_marginEnd">@dimen/onboarding_page_padding</item>
+    <item name="android:layout_marginTop">@dimen/onboarding_setup_section_gap</item>
+  </style>
+
+  <style name="Widget.s00pro.Onboarding.ActionBar">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:gravity">end|center_vertical</item>
+    <item name="android:orientation">horizontal</item>
+    <item name="android:paddingStart">@dimen/onboarding_page_padding</item>
+    <item name="android:paddingEnd">@dimen/onboarding_page_padding</item>
+    <item name="android:paddingTop">12dp</item>
+    <item name="android:paddingBottom">16dp</item>
+  </style>
+
+  <style name="ShapeAppearance.s00pro.Logo" parent="">
+    <item name="cornerFamily">rounded</item>
+    <item name="cornerSize">@dimen/onboarding_logo_radius</item>
+  </style>
+
+  <style name="ShapeAppearance.s00pro.ProviderLogo" parent="">
+    <item name="cornerFamily">rounded</item>
+    <item name="cornerSize">@dimen/onboarding_provider_logo_radius</item>
+  </style>
+
+  <style name="TextAppearance.s00pro.TopBarTitle" parent="TextAppearance.Material3.TitleLarge">
+    <item name="android:textSize">@dimen/s00pro_top_bar_title_size</item>
+    <item name="android:fontFamily">sans-serif</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:textColor">@color/s00pro_text_primary</item>
+  </style>
+
+  <style name="TextAppearance.s00pro.Headline" parent="TextAppearance.Material3.HeadlineMedium">
+    <item name="android:textSize">28sp</item>
+    <item name="android:fontFamily">sans-serif</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:textColor">@color/s00pro_text_primary</item>
+  </style>
+
+  <!-- The Welcome hero over the wallpaper: the same text colours as the top app bars over the wallpaper. -->
+  <style name="TextAppearance.s00pro.HeroTitle" parent="TextAppearance.Material3.HeadlineMedium">
+    <item name="android:textSize">28sp</item>
+    <item name="android:fontFamily">sans-serif-medium</item>
+    <item name="fontFamily">sans-serif-medium</item>
+    <item name="android:textColor">@color/s00pro_text_primary</item>
+  </style>
+
+  <style name="TextAppearance.s00pro.HeroSubtitle" parent="TextAppearance.Material3.BodyLarge">
+    <item name="android:textSize">16sp</item>
+    <item name="android:textColor">@color/s00pro_text_primary</item>
+  </style>
+
+  <!-- Two-line list row title and supporting text (16/14 sp). -->
+  <style name="TextAppearance.s00pro.ListTitle" parent="TextAppearance.Material3.BodyLarge">
+    <item name="android:textSize">16sp</item>
+    <item name="android:fontFamily">sans-serif-medium</item>
+    <item name="fontFamily">sans-serif-medium</item>
+    <item name="android:textColor">@color/s00pro_text_primary</item>
+  </style>
+
+  <style name="TextAppearance.s00pro.ListSupporting" parent="TextAppearance.Material3.BodyMedium">
+    <item name="android:textSize">14sp</item>
+    <item name="android:textColor">@color/s00pro_text_secondary</item>
+  </style>
+
+  <!-- Section label in the accent colour (board ImapSetup "Incoming server"). -->
+  <style name="TextAppearance.s00pro.SectionLabel" parent="TextAppearance.Material3.TitleSmall">
+    <item name="android:textSize">14sp</item>
+    <item name="android:fontFamily">sans-serif-medium</item>
+    <item name="fontFamily">sans-serif-medium</item>
+    <item name="android:textColor">@color/s00pro_accent_text</item>
+  </style>
+</resources>

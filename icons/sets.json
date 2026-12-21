@@ -1,5 +1,5 @@
 {
-  "$comment": "Platform icon sets for WinoIcons: Framework7 for macOS and iOS, Material Rounded for Android (Windows keeps the Classic manifest set). Maps each Wino icon name to a glyph in each source library. Edit, then run import_icon_sets.py and build_fonts.py. See icons/README.md.",
+  "$comment": "Platform icon sets for s00proIcons: Framework7 for macOS and iOS, Material Rounded for Android (Windows keeps the Classic manifest set). Maps each s00pro icon name to a glyph in each source library. Edit, then run import_icon_sets.py and build_fonts.py. See icons/README.md.",
   "sources": {
     "material": {
       "package": "@material-symbols/svg-400",
@@ -1140,7 +1140,7 @@
       "material": "task_alt",
       "framework7": "checkmark_square"
     },
-    "WinoIntelligence": {
+    "s00proIntelligence": {
       "material": "star_shine",
       "framework7": "sparkles"
     },

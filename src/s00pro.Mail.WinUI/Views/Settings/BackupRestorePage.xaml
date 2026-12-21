@@ -1,0 +1,94 @@
+﻿<abstract:BackupRestorePageAbstract
+    x:Class="s00pro.Views.Settings.BackupRestorePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:abstract="using:s00pro.Mail.WinUI.Views.Abstract"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    xmlns:coreControls="using:s00pro.Mail.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:domain="using:s00pro.Core.Domain"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+        <!--  ─── Back up ───  -->
+        <controls:SettingsExpander
+            AutomationProperties.AutomationId="BackupRestoreBackupExpander"
+            Description="{x:Bind domain:Translator.SettingsBackupRestore_BackupDescription, Mode=OneTime}"
+            Header="{x:Bind domain:Translator.SettingsBackupRestore_BackupHeader, Mode=OneTime}"
+            IsExpanded="True">
+            <controls:SettingsExpander.HeaderIcon>
+                <coreControls:s00proFontIcon Icon="Save" />
+            </controls:SettingsExpander.HeaderIcon>
+
+            <controls:SettingsExpander.Items>
+                <controls:SettingsCard
+                    AutomationProperties.AutomationId="BackupRestoreBackupFileCard"
+                    Description="{x:Bind domain:Translator.SettingsBackupRestore_BackupFileDescription_Device, Mode=OneTime}"
+                    Header="{x:Bind domain:Translator.SettingsBackupRestore_FileTarget_Device, Mode=OneTime}">
+                    <Button
+                        AutomationProperties.AutomationId="BackupRestoreExportButton"
+                        Content="{x:Bind domain:Translator.s00proAccount_Management_LocalDataExportAction, Mode=OneTime}" />
+                </controls:SettingsCard>
+
+                <controls:SettingsCard
+                    AutomationProperties.AutomationId="BackupRestoreBackups00proAccountCard"
+                    Description="{x:Bind domain:Translator.SettingsBackupRestore_Backups00proAccountDescription, Mode=OneTime}"
+                    Header="{x:Bind domain:Translator.SettingsBackupRestore_s00proAccountTarget, Mode=OneTime}"
+                    IsEnabled="{x:Bind ViewModel.Iss00proAccountSignedIn, Mode=OneWay}">
+                    <Button
+                        AutomationProperties.AutomationId="BackupRestores00proAccountExportButton"
+                        Content="{x:Bind domain:Translator.s00proAccount_Management_LocalDataExportAction, Mode=OneTime}" />
+                </controls:SettingsCard>
+            </controls:SettingsExpander.Items>
+        </controls:SettingsExpander>
+
+        <!--  ─── Restore ───  -->
+        <controls:SettingsExpander
+            AutomationProperties.AutomationId="BackupRestoreRestoreExpander"
+            Description="{x:Bind domain:Translator.SettingsBackupRestore_RestoreDescription, Mode=OneTime}"
+            Header="{x:Bind domain:Translator.SettingsBackupRestore_RestoreHeader, Mode=OneTime}"
+            IsExpanded="True">
+            <controls:SettingsExpander.HeaderIcon>
+                <coreControls:s00proFontIcon Icon="ArrowDownload" />
+            </controls:SettingsExpander.HeaderIcon>
+
+            <controls:SettingsExpander.Items>
+                <controls:SettingsCard
+                    AutomationProperties.AutomationId="BackupRestoreRestoreFileCard"
+                    Description="{x:Bind domain:Translator.SettingsBackupRestore_RestoreFileDescription, Mode=OneTime}"
+                    Header="{x:Bind domain:Translator.SettingsBackupRestore_FileTarget_Device, Mode=OneTime}">
+                    <Button
+                        AutomationProperties.AutomationId="BackupRestoreImportButton"
+                        Content="{x:Bind domain:Translator.s00proAccount_Management_LocalDataImportAction, Mode=OneTime}" />
+                </controls:SettingsCard>
+
+                <controls:SettingsCard
+                    AutomationProperties.AutomationId="BackupRestoreRestores00proAccountCard"
+                    Description="{x:Bind domain:Translator.SettingsBackupRestore_Restores00proAccountDescription, Mode=OneTime}"
+                    Header="{x:Bind domain:Translator.SettingsBackupRestore_s00proAccountTarget, Mode=OneTime}"
+                    IsEnabled="{x:Bind ViewModel.Iss00proAccountSignedIn, Mode=OneWay}">
+                    <Button
+                        AutomationProperties.AutomationId="BackupRestores00proAccountImportButton"
+                        Content="{x:Bind domain:Translator.s00proAccount_Management_LocalDataImportAction, Mode=OneTime}" />
+                </controls:SettingsCard>
+            </controls:SettingsExpander.Items>
+        </controls:SettingsExpander>
+
+        <StackPanel
+            AutomationProperties.AutomationId="BackupRestoreProgressPanel"
+            AutomationProperties.LiveSetting="Polite"
+            Orientation="Horizontal"
+            Spacing="8"
+            Visibility="{x:Bind ViewModel.IsDataTransferInProgress, Mode=OneWay}">
+            <ProgressRing
+                Width="16"
+                Height="16"
+                IsActive="{x:Bind ViewModel.IsDataTransferInProgress, Mode=OneWay}" />
+            <TextBlock
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Style="{StaticResource CaptionTextBlockStyle}"
+                Text="{x:Bind domain:Translator.SettingsBackupRestore_InProgress, Mode=OneTime}" />
+        </StackPanel>
+    </StackPanel>
+</abstract:BackupRestorePageAbstract>

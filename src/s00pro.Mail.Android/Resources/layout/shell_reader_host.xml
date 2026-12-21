@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The reader pane (medium and expanded widths): the mode's rendering-frame page, or the idle glyph and a short hint in a s00pro zone. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/shell_reader_pane"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1">
+
+  <com.s00promail.presentation.s00proZoneLayout
+      android:id="@+id/shell_reader_idle"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:layout_marginStart="@dimen/s00pro_zone_gutter"
+      android:layout_marginEnd="@dimen/s00pro_zone_gutter"
+      android:layout_marginBottom="@dimen/s00pro_zone_gutter">
+
+    <LinearLayout
+        android:id="@+id/shell_reader_idle_content"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+      <com.s00promail.presentation.s00proIconView
+          android:id="@+id/shell_reader_idle_glyph"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:importantForAccessibility="no"
+          android:textColor="@color/s00pro_text_tertiary" />
+
+      <TextView
+          android:id="@+id/shell_reader_idle_text"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="12dp"
+          android:gravity="center"
+          android:maxWidth="320dp"
+          android:textAppearance="@style/TextAppearance.s00pro.Caption" />
+    </LinearLayout>
+  </com.s00promail.presentation.s00proZoneLayout>
+
+  <FrameLayout
+      android:id="@+id/shell_reader_host"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent" />
+</FrameLayout>

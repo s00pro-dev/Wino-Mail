@@ -1,7 +1,7 @@
 #requires -Version 7.0
 <#
 .SYNOPSIS
-Uploads retained Wino release symbols to Sentry.
+Uploads retained s00pro release symbols to Sentry.
 .DESCRIPTION
 Uploads symbols for the exact build selected by Version. The symbols are
 matched by debug identifiers; Version is retained for validation and audit
@@ -31,8 +31,8 @@ if ($symbolFiles.Count -eq 0) {
     throw "No PDB or appxsym files were found under: $symbolsRoot"
 }
 # Crashes in Release builds reference the Native AOT image, so its PDB is the one that matters.
-if (-not ($symbolFiles | Where-Object Name -ieq 'Wino.Mail.WinUI.pdb') -and -not ($symbolFiles | Where-Object Extension -ieq '.appxsym')) {
-    throw "Wino.Mail.WinUI.pdb was not found under $symbolsRoot. Release crashes cannot be symbolicated without it."
+if (-not ($symbolFiles | Where-Object Name -ieq 's00pro.Mail.WinUI.pdb') -and -not ($symbolFiles | Where-Object Extension -ieq '.appxsym')) {
+    throw "s00pro.Mail.WinUI.pdb was not found under $symbolsRoot. Release crashes cannot be symbolicated without it."
 }
 
 $null = Get-Command sentry -ErrorAction Stop
@@ -40,13 +40,13 @@ if ([string]::IsNullOrWhiteSpace($env:SENTRY_AUTH_TOKEN)) {
     throw 'SENTRY_AUTH_TOKEN is required for Sentry symbol upload.'
 }
 
-Write-Host "Uploading $($symbolFiles.Count) symbol files for wino-mail@$Version from $symbolsRoot"
+Write-Host "Uploading $($symbolFiles.Count) symbol files for s00pro-mail@$Version from $symbolsRoot"
 & sentry debug-files upload `
     --org bkaankose `
-    --project winomail `
+    --project s00promail `
     --wait `
     $symbolsRoot
 if ($LASTEXITCODE -ne 0) {
     throw "Sentry symbol upload failed with exit code $LASTEXITCODE."
 }
-Write-Host "Sentry symbols uploaded for wino-mail@$Version." -ForegroundColor Green
+Write-Host "Sentry symbols uploaded for s00pro-mail@$Version." -ForegroundColor Green

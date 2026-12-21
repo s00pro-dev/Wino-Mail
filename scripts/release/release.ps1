@@ -39,17 +39,17 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $script:Root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
-$script:Repository = 'bkaankose/Wino-Mail'
+$script:Repository = 'bkaankose/s00pro-Mail'
 $script:IssueUrl = "https://github.com/$($script:Repository)/issues/"
 $script:Label = 'pending release'
 $script:NotesFolder = Join-Path $script:Root 'release-notes'
-$script:ManifestPath = Join-Path $script:Root 'src/Wino.Mail.WinUI/Package.appxmanifest'
-$script:WhatsNewFolder = Join-Path $script:Root 'src/Wino.Mail.WinUI/Assets/WhatsNew'
+$script:ManifestPath = Join-Path $script:Root 'src/s00pro.Mail.WinUI/Package.appxmanifest'
+$script:WhatsNewFolder = Join-Path $script:Root 'src/s00pro.Mail.WinUI/Assets/WhatsNew'
 $script:StoreUri = 'https://apps.microsoft.com/detail/9NCRCVJC50WL?referrer=appbadge&mode=direct'
 $script:StoreTextLimit = 1500
 $script:SocialTextLimit = 280
 # Changes under these paths never reach the Windows app, so they never reach its release notes.
-$script:NonWindowsPathPattern = '^(src/Wino\.(Mail\.(MacOS|iOS|UIKit|Android)|Platform\.(MacOS|iOS|Android|Apple)|Core\.(Apple|MacOS)\.Bindings)|controls/Wino\.[A-Za-z.]+\.(Android|AppKit|UIKit|WebKit)/|build/Wino\.(MacOS|iOS|Android)|scripts/[^/]+/(macos|ios|android)/|WinoMail\.(MacOS|iOS|Android)\.slnx$|docs/|\.claude/|\.vscode/|AGENTS\.md$|CLAUDE\.md$)'
+$script:NonWindowsPathPattern = '^(src/s00pro\.(Mail\.(MacOS|iOS|UIKit|Android)|Platform\.(MacOS|iOS|Android|Apple)|Core\.(Apple|MacOS)\.Bindings)|controls/s00pro\.[A-Za-z.]+\.(Android|AppKit|UIKit|WebKit)/|build/s00pro\.(MacOS|iOS|Android)|scripts/[^/]+/(macos|ios|android)/|s00proMail\.(MacOS|iOS|Android)\.slnx$|docs/|\.claude/|\.vscode/|AGENTS\.md$|CLAUDE\.md$)'
 
 function Invoke-Native {
     param([string]$FilePath, [string[]]$ArgumentList, [switch]$AllowFailure)
@@ -337,14 +337,14 @@ function Get-ReleaseBody {
     param([object]$Notes, [string]$Version, [string]$Tag)
 
     $body = [Text.StringBuilder]::new()
-    [void]$body.AppendLine("# Wino Mail $Version").AppendLine()
+    [void]$body.AppendLine("# s00pro Mail $Version").AppendLine()
     if ($Notes.Intro) { [void]$body.AppendLine($Notes.Intro).AppendLine() }
     [void]$body.AppendLine("<a href=""$($script:StoreUri)"">").
-        AppendLine('  <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Download Wino Mail from Microsoft Store">').
+        AppendLine('  <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Download s00pro Mail from Microsoft Store">').
         AppendLine('</a>').AppendLine().
-        AppendLine("**Can't use Microsoft Store?** Install the stable sideload build with App Installer: [WinoMail.appinstaller](https://download.winomail.app/WinoMail.appinstaller)").AppendLine().
+        AppendLine("**Can't use Microsoft Store?** Install the stable sideload build with App Installer: [s00proMail.appinstaller](https://download.s00promail.app/s00proMail.appinstaller)").AppendLine().
         AppendLine('> [!NOTE]').
-        AppendLine('> The sideload build gets its updates from the Wino download feed, not from Microsoft Store. Install it from the `.appinstaller` link above. It has its own package identity, so it can be installed next to the Store version if you want to.').AppendLine()
+        AppendLine('> The sideload build gets its updates from the s00pro download feed, not from Microsoft Store. Install it from the `.appinstaller` link above. It has its own package identity, so it can be installed next to the Store version if you want to.').AppendLine()
 
     foreach ($name in 'Highlights', 'New and improved', 'Fixes') {
         $content = Get-NotesSection $Notes $name
@@ -352,7 +352,7 @@ function Get-ReleaseBody {
         $whatsNew = Join-Path $script:WhatsNewFolder "$Version.json"
         if ($name -eq 'Highlights' -and (Test-Path -LiteralPath $whatsNew)) {
             $pictures = @(foreach ($feature in @((Get-Content -LiteralPath $whatsNew -Raw | ConvertFrom-Json).features)) {
-                $src = "https://raw.githubusercontent.com/$($script:Repository)/$Tag/src/Wino.Mail.WinUI/Assets/WhatsNew/$($feature.image)"
+                $src = "https://raw.githubusercontent.com/$($script:Repository)/$Tag/src/s00pro.Mail.WinUI/Assets/WhatsNew/$($feature.image)"
                 [pscustomobject]@{
                     Title = [string]$feature.title
                     Image = [string]$feature.image
@@ -398,8 +398,8 @@ function Get-SocialText {
     $summary = if (-not $titles.Count) { $more -replace '^one more', 'one' -replace ' more ', ' ' }
         elseif ($changes) { ($titles -join ', ') + ", and $more" }
         else { $titles -join ', ' }
-    $text = "Wino Mail $Version is out in the Microsoft Store: $summary. $ReleaseUrl"
-    if ($text.Length -gt $script:SocialTextLimit) { $text = "Wino Mail $Version is out in the Microsoft Store. What's new: $ReleaseUrl" }
+    $text = "s00pro Mail $Version is out in the Microsoft Store: $summary. $ReleaseUrl"
+    if ($text.Length -gt $script:SocialTextLimit) { $text = "s00pro Mail $Version is out in the Microsoft Store. What's new: $ReleaseUrl" }
     return $text + "`n"
 }
 
@@ -463,24 +463,24 @@ function Invoke-Publish {
         else { "Publish $tag, then comment on and close $($issues.Count) issues?" }
     if (-not (Read-YesNo $question)) { Write-Host 'Stopped.'; return }
 
-    if (-not $tagExists) { Invoke-Git @('tag', '-a', $tag, $commit, '-m', "Wino Mail $version") | Out-Null }
+    if (-not $tagExists) { Invoke-Git @('tag', '-a', $tag, $commit, '-m', "s00pro Mail $version") | Out-Null }
     $tagsToPush = @($tag)
     if ($notes.Base -match '^v[0-9.]+$' -and -not @(Invoke-Git @('ls-remote', '--tags', 'origin', "refs/tags/$($notes.Base)"))) { $tagsToPush += $notes.Base }
     Invoke-Git (@('push', 'origin') + ($tagsToPush | ForEach-Object { "refs/tags/$_" })) | Out-Null
     if ($Draft) {
-        $draftUrl = @(Invoke-Gh @('release', 'create', $tag, '--repo', $script:Repository, '--verify-tag', '--draft', '--title', "Wino Mail $version", '--notes-file', $bodyPath))[-1]
+        $draftUrl = @(Invoke-Gh @('release', 'create', $tag, '--repo', $script:Repository, '--verify-tag', '--draft', '--title', "s00pro Mail $version", '--notes-file', $bodyPath))[-1]
         Write-Host "Created draft $draftUrl. Run publish without -Draft once the Store build is live." -ForegroundColor Green
         return
     }
     if ($existing) {
-        Invoke-Gh @('release', 'edit', $tag, '--repo', $script:Repository, '--draft=false', '--latest', '--title', "Wino Mail $version", '--notes-file', $bodyPath) | Out-Null
+        Invoke-Gh @('release', 'edit', $tag, '--repo', $script:Repository, '--draft=false', '--latest', '--title', "s00pro Mail $version", '--notes-file', $bodyPath) | Out-Null
     }
     else {
-        Invoke-Gh @('release', 'create', $tag, '--repo', $script:Repository, '--verify-tag', '--latest', '--title', "Wino Mail $version", '--notes-file', $bodyPath) | Out-Null
+        Invoke-Gh @('release', 'create', $tag, '--repo', $script:Repository, '--verify-tag', '--latest', '--title', "s00pro Mail $version", '--notes-file', $bodyPath) | Out-Null
     }
     Write-Host "Published $releaseUrl" -ForegroundColor Green
 
-    $comment = "This is addressed in Wino Mail $version, which is now available in the Microsoft Store. Thanks for reporting it!`n`nRelease notes: $releaseUrl"
+    $comment = "This is addressed in s00pro Mail $version, which is now available in the Microsoft Store. Thanks for reporting it!`n`nRelease notes: $releaseUrl"
     foreach ($issue in $issues) {
         $number = "$($issue.number)"
         if (@($issue.labels | Where-Object name -EQ $script:Label)) { Invoke-Gh @('issue', 'edit', $number, '--repo', $script:Repository, '--remove-label', $script:Label) | Out-Null }

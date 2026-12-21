@@ -1,4 +1,4 @@
-You draft the release notes for Wino Mail {{VERSION}}, a native mail, calendar, contacts, and To Do client for Windows.
+You draft the release notes for s00pro Mail {{VERSION}}, a native mail, calendar, contacts, and To Do client for Windows.
 The draft covers every change from `{{BASE}}` to `HEAD` in the repository in the current directory.
 
 Output only the content of `release-notes/{{VERSION}}.md`, starting with the front matter line `---`. Do not wrap it in a code fence and do not add any commentary before or after it.
@@ -16,7 +16,7 @@ Output only the content of `release-notes/{{VERSION}}.md`, starting with the fro
 - Leave out internal work: refactoring, build and packaging, tooling, scripts, documentation, tests, analyzers, logging, telemetry plumbing, and translation file updates (a new app language is user-visible).
 - Leave out changes that only affect macOS, iOS, iPadOS, or Android. Never mention those platforms.
 - Merge duplicates. When several commits or issues describe one change, write one entry and attach all of its issue links.
-- Link every `pending release` and `Refs:` issue that you matched to a change. Use full links: `([#N](https://github.com/bkaankose/Wino-Mail/issues/N))`.
+- Link every `pending release` and `Refs:` issue that you matched to a change. Use full links: `([#N](https://github.com/bkaankose/s00pro-Mail/issues/N))`.
 - An issue you cannot match to any change goes to Review as "No matching change found", never into Fixes. Do not guess.
 - "Other issues closed since the base" are not part of the release unless a commit clearly fixes them. List those that may be related under Review as "Possibly related" with their link and a short reason; leave out the unrelated ones.
 - Highlights: propose at most four. Commits with `Highlight: yes` come first. Only new user-visible capabilities or clearly changed workflows that deserve an illustration qualify. Never bug fixes or internal work. Performance qualifies only when users would notice it. Write `_None_` when nothing qualifies.

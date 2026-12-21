@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[3]
-SOURCE = ROOT / "src" / "Wino.Mail.WinUI"
+SOURCE = ROOT / "src" / "s00pro.Mail.WinUI"
 OUTPUT = Path(__file__).resolve().parent / "DebugAssets"
 
 TARGET_HUE = 324 / 360
@@ -82,7 +82,7 @@ def branding_files() -> list[Path]:
     assets = SOURCE / "Assets"
     files = [p for p in (assets / "AppEntries").rglob("*") if p.suffix in (".png", ".svg") and "_Sources" not in p.parts]
     files += list(assets.glob("StoreLogo*.png"))
-    files += [assets / "Wino_Icon.ico", assets / "Wino_Icon_Unread.ico", assets / "EML" / "eml.png"]
+    files += [assets / "s00pro_Icon.ico", assets / "s00pro_Icon_Unread.ico", assets / "EML" / "eml.png"]
     return sorted(p for p in files if p.is_file())
 
 
